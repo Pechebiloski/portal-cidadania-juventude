@@ -30,6 +30,8 @@
   --shadow: 0 0.3rem 0.9rem rgb(58 45 45 / 7%);
   --radius-card: 1.25rem;
   --content-width: 72rem;
+  --motion-fast: 180ms;
+  --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 *,
@@ -94,6 +96,11 @@ svg,
 video {
   display: block;
   max-width: 100%;
+}
+
+.app-icon {
+  flex: 0 0 auto;
+  vertical-align: middle;
 }
 
 button,
@@ -226,7 +233,11 @@ input:focus-visible {
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 120ms ease, box-shadow 120ms ease;
+  transition:
+    transform var(--motion-fast) var(--ease-standard),
+    box-shadow var(--motion-fast) var(--ease-standard),
+    background-color var(--motion-fast) var(--ease-standard),
+    border-color var(--motion-fast) var(--ease-standard);
 }
 
 .button:hover {
@@ -512,6 +523,14 @@ input:focus-visible {
   font-weight: 800;
   line-height: 1.25;
   cursor: pointer;
+  transition:
+    background-color var(--motion-fast) var(--ease-standard),
+    border-color var(--motion-fast) var(--ease-standard),
+    color var(--motion-fast) var(--ease-standard);
+}
+
+.tab-list button:not([aria-selected="true"]):hover {
+  background: color-mix(in srgb, var(--section-color, var(--blue)) 10%, white);
 }
 
 .tab-list button[aria-selected="true"] {
@@ -533,6 +552,10 @@ input:focus-visible {
   border-radius: var(--radius-card);
   background: #fff;
   box-shadow: 0.25rem 0.25rem 0 rgb(74 58 58 / 12%);
+}
+
+.tab-panel-content {
+  animation: panel-in 220ms var(--ease-standard) both;
 }
 
 .tab-panel h3 {
@@ -887,6 +910,11 @@ input:focus-visible {
   box-shadow: 0 0.25rem 0 rgb(74 58 58 / 14%);
   text-align: left;
   cursor: pointer;
+  transition:
+    transform var(--motion-fast) var(--ease-standard),
+    border-color var(--motion-fast) var(--ease-standard),
+    background-color var(--motion-fast) var(--ease-standard),
+    box-shadow var(--motion-fast) var(--ease-standard);
 }
 
 .journey-stop:hover {
@@ -1078,6 +1106,10 @@ input:focus-visible {
   background: rgb(35 29 29 / 62%);
 }
 
+.journey-dialog[open] {
+  animation: dialog-in 200ms var(--ease-standard) both;
+}
+
 .dialog-top {
   display: flex;
   align-items: center;
@@ -1172,6 +1204,13 @@ input:focus-visible {
   border: 2px solid var(--line);
   border-radius: 0.75rem;
   background: #fff;
+  animation: feedback-in 180ms var(--ease-standard) both;
+}
+
+.quiz-feedback-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
 }
 
 .quiz-feedback.correct {
@@ -1313,12 +1352,21 @@ input:focus-visible {
   text-align: center;
   overflow-wrap: anywhere;
   cursor: pointer;
+  transition:
+    transform var(--motion-fast) var(--ease-standard),
+    border-color var(--motion-fast) var(--ease-standard),
+    background-color var(--motion-fast) var(--ease-standard),
+    box-shadow var(--motion-fast) var(--ease-standard);
 }
 
 .map-node[aria-pressed="true"] {
   border-color: var(--proposal-color);
   background: var(--proposal-tint);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--proposal-color) 25%, transparent);
+}
+
+.map-node:hover {
+  transform: translateY(-2px);
 }
 
 .map-node-icon {
@@ -1339,6 +1387,7 @@ input:focus-visible {
   border-radius: 1rem;
   background: #fff;
   box-shadow: 0.25rem 0.25rem 0 rgb(74 58 58 / 10%);
+  animation: panel-in 220ms var(--ease-standard) both;
 }
 
 .map-detail-heading {
@@ -1539,6 +1588,42 @@ input:focus-visible {
   }
 }
 
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes feedback-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 @media (min-width: 1280px) {
   :root {
     font-size: 112.5%;
@@ -1549,11 +1634,21 @@ input:focus-visible {
   :root {
     font-size: 125%;
   }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 3.5vw, 3.5rem);
+  }
 }
 
 @media (min-width: 1920px) {
   :root {
     font-size: 137.5%;
+  }
+}
+
+@media (min-width: 3200px) {
+  :root {
+    font-size: 275%;
   }
 }
 

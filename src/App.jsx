@@ -3,7 +3,7 @@ import {
   ArrowRight,
   BookOpen,
   CalendarDays,
-  ExternalLink,
+  ExternalLink as ExternalLinkGlyph,
   GraduationCap,
   HeartHandshake,
   HeartPulse,
@@ -13,8 +13,9 @@ import {
   Sprout,
   Users,
 } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import mariaAceno from '../assets/maria-aceno.png';
+import AppIcon from './components/AppIcon.jsx';
 import Character from './components/Character.jsx';
 import Journey from './components/Journey.jsx';
 import MapExplorer from './components/MapExplorer.jsx';
@@ -82,7 +83,7 @@ function Header() {
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#conhecer">
-                Começar a trilha <ArrowDown size={18} aria-hidden="true" />
+                Começar a trilha <AppIcon icon={ArrowDown} size="small" />
               </a>
               <a className="text-link" href="#propor">Ir para as propostas</a>
             </div>
@@ -194,7 +195,7 @@ function ChallengeSection() {
       <div className="challenge-grid">
         {challenges.map(([title, text]) => (
           <article className="content-card challenge-card" key={title}>
-            <ShieldCheck size={23} aria-hidden="true" />
+            <AppIcon icon={ShieldCheck} size="medium" />
             <div><h3>{title}</h3><p>{text}</p></div>
           </article>
         ))}
@@ -226,12 +227,17 @@ function ProposalsSection({ onNavigate }) {
             }}
           >
             <span className="proposal-card-icon" aria-hidden="true">
-              {index === 0 ? <HeartHandshake size={30} /> : <Sprout size={30} />}
+              <AppIcon
+                icon={index === 0 ? HeartHandshake : Sprout}
+                size="large"
+              />
             </span>
             <span className="step-kicker">Proposta de Projeto de Lei nº {proposal.number}</span>
             <strong>{proposal.title.replace('Programa ', '')}</strong>
             <span>{proposal.subtitle}</span>
-            <span className="card-link">Conhecer proposta <ArrowRight size={18} aria-hidden="true" /></span>
+            <span className="card-link">
+              Conhecer proposta <AppIcon icon={ArrowRight} size="small" />
+            </span>
           </a>
         ))}
       </div>
@@ -284,7 +290,7 @@ function SupportSection() {
             {card.number && <strong className="support-number">{card.number}</strong>}
             <p>{card.text}</p>
             <ExternalLink className="button button-secondary" href={card.link}>
-              {card.linkText} <ExternalLinkIcon />
+              {card.linkText} <AppIcon icon={ExternalLinkGlyph} size="small" />
             </ExternalLink>
           </article>
         ))}
@@ -311,10 +317,6 @@ function SupportSection() {
   );
 }
 
-function ExternalLinkIcon() {
-  return <ExternalLink size={17} aria-hidden="true" />;
-}
-
 function ParticipationSection() {
   return (
     <section className="section-card stage-section" id="participar" aria-labelledby="participate-heading">
@@ -335,7 +337,9 @@ function ParticipationSection() {
           <strong>Câmara Municipal de Araucária:</strong> acompanhar sessões, pautas e canais de
           participação disponíveis no site oficial. Este espaço é apresentado apenas como
           possibilidade de participação.{' '}
-          <ExternalLink href="https://www.araucaria.pr.leg.br/">Site oficial <ExternalLinkIcon /></ExternalLink>
+          <ExternalLink href="https://www.araucaria.pr.leg.br/">
+            Site oficial <AppIcon icon={ExternalLinkGlyph} size="small" />
+          </ExternalLink>
         </li>
         <li><strong>Iniciativas comunitárias:</strong> participar de ações sociais e ambientais.</li>
       </ul>
@@ -383,7 +387,7 @@ function Footer() {
       <div>
         <p><strong>Trilha da Cidadania e Juventude</strong></p>
         <p>Maria, Millena e Geovana · Araucária - PR · outubro de 2026</p>
-        <p>Projeto informativo estático. As propostas não são leis em vigor.</p>
+        <p>Projeto informativo. As propostas não são leis em vigor.</p>
       </div>
       <a href="#topo">Voltar ao topo</a>
     </footer>
@@ -393,7 +397,6 @@ function Footer() {
 export default function App() {
   const [proposal, setProposal] = useState(getProposalFromLocation);
   const [activeSection, setActiveSection] = useState('conhecer');
-  const proposalRoute = useMemo(() => proposal?.route, [proposal]);
 
   function navigate(route) {
     const url = new URL(window.location.href);
@@ -417,7 +420,7 @@ export default function App() {
     document.title = proposal
       ? `${proposal.title} | Proposta ${proposal.number}`
       : 'Trilha da Cidadania e Juventude';
-  }, [proposalRoute, proposal]);
+  }, [proposal]);
 
   useEffect(() => {
     if (proposal) return undefined;
@@ -450,7 +453,7 @@ export default function App() {
           return (
             <a href={`#${id}`} key={id} aria-current={current ? 'step' : undefined}>
               <b>{index + 1}</b>
-              <Icon size={17} aria-hidden="true" />
+              <AppIcon icon={Icon} size="small" />
               {label}
             </a>
           );

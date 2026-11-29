@@ -1,6 +1,8 @@
 import {
   BookOpen,
   CalendarDays,
+  CircleAlert,
+  CircleCheck,
   Check,
   CircleHelp,
   HeartPulse,
@@ -12,11 +14,11 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import AppIcon from './AppIcon.jsx';
 import Character from './Character.jsx';
 import { journeyStops } from '../data/content.js';
+import useJourneyProgress from '../hooks/useJourneyProgress.js';
 
-const STORAGE_KEY = 'trilha-cidadania-jornada-v1';
-const validIds = new Set(journeyStops.map((stop) => stop.id));
 const stopIcons = {
   play: Play,
   book: BookOpen,
@@ -26,41 +28,6 @@ const stopIcons = {
   heart: HeartPulse,
   users: Users,
 };
-
-function readProgress() {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { completed: [], storageError: false };
-    const saved = JSON.parse(raw);
-    if (
-      !saved ||
-      typeof saved !== 'object' ||
-      saved.version !== 1 ||
-      !Array.isArray(saved.completed) ||
-      !saved.completed.every((id) => typeof id === 'string')
-    ) {
-      return { completed: [], storageError: false };
-    }
-    return {
-      completed: [...new Set(saved.completed.filter((id) => validIds.has(id)))],
-      storageError: false,
-    };
-  } catch {
-    return { completed: [], storageError: true };
-  }
-}
-
-function writeProgress(completed) {
-  try {
-    window.localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify({ version: 1, completed: [...completed] }),
-    );
-    return true;
-  } catch {
-    return false;
-  }
-}
 
 function ExternalOrInternalLink({ href, children }) {
   if (href.startsWith('#')) return <a href={href}>{children}</a>;
@@ -104,11 +71,12 @@ function StickerAlbum({ completed }) {
 }
 
 export default function Journey({ onNavigate }) {
-  const [initial] = useState(readProgress);
-  const [completed, setCompleted] = useState(initial.completed);
-  const [storageMessage, setStorageMessage] = useState(
-    initial.storageError ? 'O progresso salvo não pôde ser lido neste aparelho.' : '',
-  );
+  const {
+    completed,
+    storageMessage,
+    completeStop,
+    restart: restartProgress,
+  } = useJourneyProgress();
   const [activeStop, setActiveStop] = useState(null);
   const [phase, setPhase] = useState('reading');
   const [selectedAnswer, setSelectedAnswer] = useState(null);
@@ -145,20 +113,10 @@ export default function Journey({ onNavigate }) {
     window.requestAnimationFrame(() => triggerRef.current?.focus());
   }
 
-  function saveCompleted(nextCompleted) {
-    setCompleted(nextCompleted);
-    setStorageMessage(
-      writeProgress(nextCompleted)
-        ? ''
-        : 'O progresso está disponível nesta visita, mas não pôde ser salvo neste aparelho.',
-    );
-  }
-
   function submitAnswer() {
     if (!activeStop) return;
     if (feedback?.correct) {
-      const next = [...new Set([...completed, activeStop.id])];
-      saveCompleted(next);
+      completeStop(activeStop.id);
       closeStop();
       return;
     }
@@ -172,10 +130,6 @@ export default function Journey({ onNavigate }) {
       return;
     }
     setFeedback({ correct: selectedAnswer === activeStop.correct });
-  }
-
-  function restart() {
-    saveCompleted([]);
   }
 
   return (
@@ -200,7 +154,7 @@ export default function Journey({ onNavigate }) {
                 aria-describedby={`stop-state-${stop.id}`}
               >
                 <span className="stop-icon" aria-hidden="true">
-                  {earned ? <Check size={26} /> : <Icon size={26} />}
+                    <AppIcon icon={earned ? Check : Icon} size="large" />
                 </span>
                 <span className="stop-copy">
                   <span className="stop-number">Parada {index + 1}</span>
@@ -223,8 +177,8 @@ export default function Journey({ onNavigate }) {
             <span className={completed.includes(stop.id) ? 'filled' : ''} key={stop.id} />
           ))}
         </div>
-        <button className="button button-subtle" type="button" onClick={restart}>
-          <RotateCcw size={18} aria-hidden="true" />
+        <button className="button button-subtle" type="button" onClick={restartProgress}>
+          <AppIcon icon={RotateCcw} size="small" />
           Recomeçar trilha
         </button>
       </div>
@@ -241,7 +195,7 @@ export default function Journey({ onNavigate }) {
             <div className="dialog-top">
               <span className="step-kicker">{phase === 'reading' ? 'Leitura' : 'Pergunta'}</span>
               <button className="icon-button" type="button" onClick={closeStop} aria-label="Fechar parada">
-                <X size={22} />
+                <AppIcon icon={X} size="medium" />
               </button>
             </div>
             <div className="dialog-content">
@@ -279,11 +233,30 @@ export default function Journey({ onNavigate }) {
                     </fieldset>
                     {feedback && (
                       <div
+                        key={
+                          feedback.correct === undefined
+                            ? feedback.message
+                            : feedback.correct
+                              ? 'correct'
+                              : 'incorrect'
+                        }
                         className={`quiz-feedback${feedback.correct ? ' correct' : feedback.correct === false ? ' incorrect' : ''}`}
                         role="status"
                       >
-                        {feedback.correct === true && <strong>Acertou.</strong>}
-                        {feedback.correct === false && <strong>Quase.</strong>}
+                        <div className="quiz-feedback-heading">
+                          <AppIcon
+                            icon={
+                              feedback.correct === true
+                                ? CircleCheck
+                                : feedback.correct === false
+                                  ? CircleAlert
+                                  : CircleHelp
+                            }
+                            size="small"
+                          />
+                          {feedback.correct === true && <strong>Acertou.</strong>}
+                          {feedback.correct === false && <strong>Quase.</strong>}
+                        </div>
                         <span>
                           {feedback.correct === undefined
                             ? feedback.message

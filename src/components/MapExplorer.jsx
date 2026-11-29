@@ -9,6 +9,7 @@ import {
   Users,
 } from 'lucide-react';
 import { useState } from 'react';
+import AppIcon from './AppIcon.jsx';
 
 const icons = {
   book: BookOpen,
@@ -39,7 +40,7 @@ export default function MapExplorer({ title, description, items }) {
               onClick={() => setSelectedId(item.id)}
             >
               <span className="map-node-icon" aria-hidden="true">
-                <Icon size={28} strokeWidth={2} />
+                <AppIcon icon={Icon} size="large" />
               </span>
               <span>{item.title}</span>
             </button>
@@ -47,7 +48,12 @@ export default function MapExplorer({ title, description, items }) {
         })}
       </div>
       {selected && (
-        <article className="map-detail" aria-live="polite" aria-atomic="true">
+        <article
+          key={selected.id}
+          className="map-detail"
+          aria-live="polite"
+          aria-atomic="true"
+        >
           <div className="map-detail-heading">
             <h3>{selected.title}</h3>
             <span className="article-badge">{selected.article}</span>

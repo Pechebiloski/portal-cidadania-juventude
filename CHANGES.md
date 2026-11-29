@@ -1,6 +1,15 @@
-# Registro de alterações
+# Histórico de alterações
 
-## Estado atual
+## Refinamento React/Vite — 29/11/2026
+
+- O ponto de entrada React está em `src/main.jsx`, com a aplicação em `src/App.jsx`.
+- Componentes reutilizáveis ficam em `src/components/`, dados em `src/data/`, lógica de progresso em `src/hooks/` e estilos em `src/styles/`.
+- As abas e mapas montam os painéis ativos via estado React; quiz, diálogo e álbum também respondem ao estado da interface.
+- Ícones Lucide usam um componente comum para tamanho e espessura de traço.
+- Textos das propostas, leis, referências e o aviso legal foram preservados.
+- Para desenvolver e compilar: `npm run dev` e `npm run build`.
+
+## Registro das etapas anteriores
 
 - Base visual em `style.css` refatorada para o sistema de caderno/fanzine solicitado.
 - Paleta fixa em variáveis CSS, tipografia de interface, fundo de papel e componentes arredondados.

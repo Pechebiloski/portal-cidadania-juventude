@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import mariaAceno from '../../assets/maria-aceno.png';
+import mariaSticker from '../../assets/mariastckersalt.png';
 import mariaTalk from '../../assets/maria-talk.png';
 import mariaWow from '../../assets/mariawuw.png';
 import milenaHappy from '../../assets/milenahappystcker.png';
@@ -11,7 +11,7 @@ import geovanaWow from '../../assets/geovana-wow.png';
 
 export const characterPoses = {
   maria: {
-    hero: mariaAceno,
+    hero: mariaSticker,
     talk: mariaTalk,
     wow: mariaWow,
     initial: 'M',
@@ -36,12 +36,12 @@ export default function Character({
   alt,
   className = '',
 }) {
-  const [failed, setFailed] = useState(false);
   const character = characterPoses[person] ?? characterPoses.maria;
   const src = character[pose] ?? character.hero;
   const accessibleName = alt || person;
+  const [failedSources, setFailedSources] = useState(() => new Set());
 
-  if (failed) {
+  if (failedSources.has(src)) {
     return (
       <span className={`character-fallback ${className}`} role="img" aria-label={accessibleName}>
         {character.initial}
@@ -54,7 +54,7 @@ export default function Character({
       className={`character-image ${className}`}
       src={src}
       alt={accessibleName}
-      onError={() => setFailed(true)}
+      onError={() => setFailedSources((current) => new Set(current).add(src))}
       loading={pose === 'hero' ? 'eager' : 'lazy'}
       decoding="async"
     />

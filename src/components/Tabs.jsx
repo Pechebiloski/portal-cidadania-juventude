@@ -1,9 +1,13 @@
 import { useId, useRef, useState } from 'react';
 
 export default function Tabs({ label, tabs, initialTab }) {
-  const generatedId = useId().replaceAll(':', '');
-  const [activeId, setActiveId] = useState(initialTab || tabs[0]?.id);
+  const generatedId = useId().replace(/:/g, '');
+  const initialId = tabs.some((tab) => tab.id === initialTab)
+    ? initialTab
+    : tabs[0]?.id;
+  const [activeId, setActiveId] = useState(initialId);
   const tabRefs = useRef([]);
+  const activeTab = tabs.find((tab) => tab.id === activeId) ?? tabs[0];
 
   function onKeyDown(event, index) {
     let nextIndex = index;
@@ -18,9 +22,16 @@ export default function Tabs({ label, tabs, initialTab }) {
     tabRefs.current[nextIndex]?.focus();
   }
 
+  if (!activeTab) return null;
+
   return (
     <div className="tabs">
-      <div className="tab-list" role="tablist" aria-label={label}>
+      <div
+        className="tab-list"
+        role="tablist"
+        aria-label={label}
+        aria-orientation="horizontal"
+      >
         {tabs.map((tab, index) => {
           const tabId = `${generatedId}-${tab.id}-tab`;
           const panelId = `${generatedId}-${tab.id}-panel`;
@@ -58,7 +69,11 @@ export default function Tabs({ label, tabs, initialTab }) {
             tabIndex={0}
             className="tab-panel"
           >
-            {tab.content}
+            {selected && (
+              <div className="tab-panel-content" key={tab.id}>
+                {tab.content}
+              </div>
+            )}
           </section>
         );
       })}

@@ -6,6 +6,7 @@ import {
   LockKeyhole,
   Sprout,
 } from 'lucide-react';
+import AppIcon from './AppIcon.jsx';
 import Character from './Character.jsx';
 import MapExplorer from './MapExplorer.jsx';
 import Tabs from './Tabs.jsx';
@@ -74,7 +75,7 @@ function IndicatorCards({ items }) {
 }
 
 function CheckIndicator() {
-  return <span className="indicator-mark" aria-hidden="true"><Check size={18} /></span>;
+  return <span className="indicator-mark"><AppIcon icon={Check} size="small" /></span>;
 }
 
 function ProposalNavigation({ current, onNavigate }) {
@@ -87,7 +88,7 @@ function ProposalNavigation({ current, onNavigate }) {
         <p>Proposta de Projeto de Lei nº {other.number}</p>
       </div>
       <button className="button button-primary" type="button" onClick={() => onNavigate(other.route)}>
-        Abrir proposta <ArrowRight size={18} aria-hidden="true" />
+        Abrir proposta <AppIcon icon={ArrowRight} size="small" />
       </button>
     </div>
   );
@@ -104,7 +105,7 @@ export default function ProposalPage({ proposal, onNavigate }) {
     <main className={`proposal-page ${isYouth ? 'theme-youth' : 'theme-planet'}`}>
       <nav className="proposal-nav" aria-label="Navegação da proposta">
         <button className="button button-subtle" type="button" onClick={() => onNavigate('')}>
-          <ArrowLeft size={18} aria-hidden="true" /> Voltar à trilha
+          <AppIcon icon={ArrowLeft} size="small" /> Voltar à trilha
         </button>
         <a href="#mapa-proposta">{mapTitle}</a>
         <a href="#texto-legal">Resumo e texto legal</a>
@@ -152,7 +153,7 @@ export default function ProposalPage({ proposal, onNavigate }) {
             </ol>
           </section>
           <section className="support-highlight" aria-labelledby="privacy-title">
-            <div className="highlight-icon"><LockKeyhole size={30} aria-hidden="true" /></div>
+            <div className="highlight-icon"><AppIcon icon={LockKeyhole} size="large" /></div>
             <div>
               <h2 id="privacy-title">Aviso de sigilo — Art. 5º</h2>
               <p>O atendimento deverá respeitar a dignidade, a privacidade e o sigilo das informações pessoais dos jovens, conforme a legislação vigente.</p>
@@ -205,11 +206,11 @@ export default function ProposalPage({ proposal, onNavigate }) {
             </div>
             <div className="comparison-grid">
               <article className="content-card">
-                <h3><Leaf size={22} aria-hidden="true" /> A Constituição já garante — Art. 225</h3>
+                <h3><AppIcon icon={Leaf} size="medium" /> A Constituição já garante — Art. 225</h3>
                 <p>Todos têm direito a um meio ambiente ecologicamente equilibrado, bem de uso comum do povo e essencial à qualidade de vida.</p>
               </article>
               <article className="content-card">
-                <h3><Sprout size={22} aria-hidden="true" /> Nossa proposta sugere</h3>
+                <h3><AppIcon icon={Sprout} size="medium" /> Nossa proposta sugere</h3>
                 <p>Ações educativas e estruturais para aproximar esse direito da rotina de crianças e adolescentes nas escolas públicas.</p>
               </article>
             </div>
