@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Proposta estudantil de Projeto de Lei sobre saúde mental e bem-estar dos jovens.">
+    <title>Juventude Viva | PL 18/2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Nunito:wght@700;800;900&family=Quicksand:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="progresso-trilha" aria-hidden="true"><span id="progressoFill"></span></div>
+    <div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+
+    <nav class="menu-paginas" aria-label="Navegação principal">
+        <a class="botao-voltar" href="index.html">Voltar ao Hub</a>
+        <a href="#rede" aria-current="page">Rede de cuidado</a>
+        <a href="#texto">Resumo e texto legal</a>
+    </nav>
+
+    <header class="pagina-cabecalho roxo-tema">
+        <div class="conteiner">
+            <p class="selo-pl">Proposta de Projeto de Lei nº 18/2026</p>
+            <h1>Programa Juventude Viva</h1>
+            <p>Saúde Mental e Bem-Estar</p>
+            <p class="aviso-proposta"><strong>Proposta elaborada por estudantes. Não é lei em vigor.</strong></p>
+            <div class="guia guia-filosofia">
+                <div class="guia-figura"><img src="assets/milena-vogal.png" alt="Millena falando" class="guia-img" data-inicial="M"><span class="guia-rotulo">Filosofia</span></div>
+                <p class="balao">Cuidar da saúde mental também é uma forma de fortalecer a cidadania.</p>
+            </div>
+        </div>
+    </header>
+
+    <main id="conteudo" class="conteiner">
+        <section id="rede" class="etapa" aria-labelledby="t-rede">
+            <h2 id="t-rede">Mapa da Rede de Cuidado</h2>
+            <p class="lead-etapa">Escolha um ponto da rede para conhecer uma ação prevista no Art. 3º da proposta.</p>
+            <div class="mapa-rede">
+                <div>
+                    <svg viewBox="0 0 420 260" role="img" aria-label="Rede conectando escola, saúde, assistência e família">
+                        <line x1="210" y1="130" x2="95" y2="70" stroke="#595451" stroke-width="4"/>
+                        <line x1="210" y1="130" x2="325" y2="70" stroke="#595451" stroke-width="4"/>
+                        <line x1="210" y1="130" x2="95" y2="210" stroke="#595451" stroke-width="4"/>
+                        <line x1="210" y1="130" x2="325" y2="210" stroke="#595451" stroke-width="4"/>
+                        <circle cx="210" cy="130" r="58" fill="#DDD3EC" stroke="#4A3A3A" stroke-width="3"/>
+                        <circle cx="95" cy="70" r="42" fill="#FFFFFF" stroke="#4A3A3A" stroke-width="3"/>
+                        <circle cx="325" cy="70" r="42" fill="#FFFFFF" stroke="#4A3A3A" stroke-width="3"/>
+                        <circle cx="95" cy="210" r="42" fill="#FFFFFF" stroke="#4A3A3A" stroke-width="3"/>
+                        <circle cx="325" cy="210" r="42" fill="#FFFFFF" stroke="#4A3A3A" stroke-width="3"/>
+                        <text x="210" y="127" text-anchor="middle" fill="#4A3A3A" font-size="16" font-weight="800">Juventude</text>
+                        <text x="210" y="148" text-anchor="middle" fill="#4A3A3A" font-size="16" font-weight="800">Viva</text>
+                        <text x="95" y="76" text-anchor="middle" fill="#4A3A3A" font-size="15" font-weight="800">Escola</text>
+                        <text x="325" y="76" text-anchor="middle" fill="#4A3A3A" font-size="15" font-weight="800">Saúde</text>
+                        <text x="95" y="216" text-anchor="middle" fill="#4A3A3A" font-size="14" font-weight="800">Assistência</text>
+                        <text x="325" y="216" text-anchor="middle" fill="#4A3A3A" font-size="15" font-weight="800">Família</text>
+                    </svg>
+                    <div class="rede-botoes" aria-label="Pontos da rede">
+                        <button type="button" class="rede-botao" data-painel-alvo="#painel-rede" aria-pressed="false" data-painel-texto="Escola: realizar ações periódicas de identificação de necessidades de saúde mental em escolas públicas, respeitando a privacidade dos jovens.">Escola</button>
+                        <button type="button" class="rede-botao" data-painel-alvo="#painel-rede" aria-pressed="false" data-painel-texto="Saúde: ampliar o acesso ao atendimento psicológico e psicossocial gratuito na rede pública.">Saúde</button>
+                        <button type="button" class="rede-botao" data-painel-alvo="#painel-rede" aria-pressed="false" data-painel-texto="Assistência: estabelecer parcerias entre escolas, unidades de saúde e assistência social para facilitar o acompanhamento dos jovens.">Assistência</button>
+                        <button type="button" class="rede-botao" data-painel-alvo="#painel-rede" aria-pressed="false" data-painel-texto="Família: oferecer orientação e apoio às famílias dos jovens atendidos.">Família</button>
+                    </div>
+                </div>
+                <div id="painel-rede" class="painel-mapa" tabindex="-1" aria-live="polite"><strong>Escolha um ponto da rede.</strong><p>O painel mostrará uma ação do Art. 3º.</p></div>
+            </div>
+        </section>
+
+        <section class="etapa" aria-labelledby="t-acolhimento">
+            <h2 id="t-acolhimento">Linha do tempo do acolhimento</h2>
+            <ol class="timeline">
+                <li class="cartao"><strong>Identificar</strong><p>Ações periódicas nas escolas e unidades de saúde, com respeito à privacidade.</p></li>
+                <li class="cartao"><strong>Orientar</strong><p>Professores, profissionais de saúde e assistentes sociais reconhecem sinais e encaminham.</p></li>
+                <li class="cartao"><strong>Encaminhar</strong><p>As escolas e unidades de saúde podem acolher e orientar o encaminhamento a profissionais especializados.</p></li>
+                <li class="cartao"><strong>Acompanhar</strong><p>Relatórios anuais podem registrar atendimento, espera, encaminhamentos, capacitação e satisfação.</p></li>
+            </ol>
+        </section>
+
+        <section id="texto" class="etapa" aria-labelledby="t-texto">
+            <h2 id="t-texto">Resumo e texto legal</h2>
+            <div data-abas>
+                <div role="tablist" class="abas" aria-label="Conteúdo da proposta Juventude Viva">
+                    <button type="button" role="tab" id="jv-resumo-tab" aria-controls="jv-resumo" aria-selected="true">Resumo</button>
+                    <button type="button" role="tab" id="jv-artigos-tab" aria-controls="jv-artigos" aria-selected="false" tabindex="-1">Artigos</button>
+                    <button type="button" role="tab" id="jv-just-tab" aria-controls="jv-just" aria-selected="false" tabindex="-1">Justificativa</button>
+                </div>
+                <div role="tabpanel" id="jv-resumo" aria-labelledby="jv-resumo-tab">
+                    <p>O programa pretende prevenir problemas de saúde mental entre jovens, identificar sofrimento emocional, combater preconceitos e facilitar o acesso ao atendimento psicológico e psicossocial gratuito.</p>
+                </div>
+                <div role="tabpanel" id="jv-artigos" aria-labelledby="jv-artigos-tab" hidden>
+                    <article><p><strong>Art. 1º</strong> Fica proposta a criação do Programa “Juventude Viva”, com a finalidade de promover a saúde mental e o bem-estar dos jovens, prevenindo sofrimento psicológico e garantindo acolhimento e orientação.</p></article>
+                    <article><p><strong>Art. 2º</strong> Objetivos: prevenir problemas de saúde mental; identificar precocemente sofrimento emocional; combater preconceito e discriminação; facilitar o acesso ao atendimento psicológico; incentivar hábitos saudáveis e atividades de bem-estar.</p></article>
+                    <article><p><strong>Art. 3º</strong> O Programa deverá realizar avaliações periódicas em escolas e unidades de saúde, capacitar professores e profissionais, ampliar o atendimento gratuito, estabelecer parcerias intersetoriais, realizar campanhas educativas, incentivar atividades culturais, esportivas e de lazer e apoiar famílias.</p></article>
+                    <article><p><strong>Art. 4º</strong> Escolas e unidades de saúde poderão realizar acolhimento e orientação.</p></article>
+                    <article><p><strong>Art. 5º</strong> O atendimento deverá respeitar dignidade, privacidade e sigilo das informações pessoais dos jovens.</p></article>
+                    <article><p><strong>Art. 6º</strong> Poderão ser estabelecidas parcerias com instituições de ensino, organizações sociais e serviços de saúde.</p></article>
+                    <article><p><strong>Art. 7º</strong> A execução poderá ser acompanhada por relatórios anuais sobre jovens atendidos, tempo de espera, encaminhamentos, profissionais capacitados e satisfação.</p></article>
+                    <article><p><strong>Art. 8º</strong> Os recursos necessários deverão ser previstos pelo Poder Público Municipal, respeitando a disponibilidade orçamentária.</p></article>
+                    <article><p><strong>Art. 9º</strong> O programa poderá entrar em funcionamento após sua eventual aprovação e regulamentação.</p></article>
+                </div>
+                <div role="tabpanel" id="jv-just" aria-labelledby="jv-just-tab" hidden>
+                    <p>Muitos jovens enfrentam ansiedade, depressão, dificuldades emocionais, pressão escolar e conflitos familiares. Muitas vezes não recebem apoio por falta de informação, atendimento especializado ou acolhimento. A proposta aproxima escolas, serviços de saúde e assistência social para garantir prevenção e acompanhamento.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape-pagina"><p><strong>Proposta Estudantil nº 18/2026</strong></p><p>Não é lei em vigor.</p><a class="voltar-topo" href="index.html#propor">Voltar às propostas</a></footer>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Trilha educativa sobre cidadania, direitos, participação juvenil e propostas estudantis.">
+    <title>Trilha da Cidadania e Juventude</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Nunito:wght@700;800;900&family=Quicksand:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="topo">
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="progresso-trilha" aria-hidden="true"><span id="progressoFill"></span></div>
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+
+    <header class="abertura">
+        <div class="conteiner abertura-grid">
+            <div class="abertura-texto">
+                <span class="etiqueta-trilha">Projeto escolar · Araucária - PR</span>
+                <h1>Cidadania começa quando conhecemos nossos direitos.</h1>
+                <p>Uma trilha aberta para conhecer direitos, compreender a história da participação política e transformar ideias em propostas responsáveis.</p>
+                <div class="acoes-hero">
+                    <a class="botao-trilha" href="#conhecer">Começar a trilha ↓</a>
+                    <a class="link-suave" href="#propor">Ir para as propostas</a>
+                </div>
+            </div>
+            <aside class="abertura-visual" aria-label="Guias da trilha">
+                <p class="legenda-guias">Suas guias nesta trilha</p>
+                <ul class="personagens-faixa">
+                    <li><img src="assets/milenahappystcker.png" alt="Millena sorrindo" class="guia-img oc-flutuante" data-inicial="M"><span>Millena · Filosofia</span></li>
+                    <li><img src="assets/geovana-smile.nobg.png" alt="Geovana sorrindo" class="guia-img oc-flutuante delay-1" data-inicial="G"><span>Geovana · Sociologia</span></li>
+                    <li><img src="assets/maria-aceno.png" alt="Maria acenando" class="guia-img oc-flutuante delay-2" data-inicial="M"><span>Maria · Proposta e Ação</span></li>
+                </ul>
+                <blockquote class="fala-destaque">“Ser cidadão é mais do que ter direitos: é também lutar por eles.”</blockquote>
+            </aside>
+        </div>
+    </header>
+
+    <nav class="trilha-nav" aria-label="Etapas da trilha">
+        <a href="#conhecer" data-alvo="conhecer"><b>1</b> Conhecer</a>
+        <a href="#compreender" data-alvo="compreender"><b>2</b> Compreender</a>
+        <a href="#questionar" data-alvo="questionar"><b>3</b> Questionar</a>
+        <a href="#propor" data-alvo="propor"><b>4</b> Propor</a>
+        <a href="#apoio" data-alvo="apoio"><b>5</b> Apoio</a>
+        <a href="#participar" data-alvo="participar"><b>6</b> Participar</a>
+        <a href="#fontes" data-alvo="fontes"><b>7</b> Fontes</a>
+    </nav>
+
+    <main class="trilha-corpo" id="conteudo">
+        <section id="conhecer" class="etapa" aria-labelledby="t-conhecer">
+            <div class="marcador-etapa"><span class="ponto-cor azul-ponto"></span><span class="nome-etapa">Etapa 1 · Conhecer</span></div>
+            <h2 id="t-conhecer">O que é cidadania?</h2>
+            <p class="lead-etapa">É o exercício de direitos e deveres civis, políticos e sociais. Conheça temas protegidos pela Constituição de 1988.</p>
+            <div class="guia guia-filosofia">
+                <div class="guia-figura"><img src="assets/milena-vogal.png" alt="Millena falando" class="guia-img" data-inicial="M"><span class="guia-rotulo">Filosofia</span></div>
+                <p class="balao">Pense nisto: de que adianta ter um direito se ninguém sabe que ele existe?</p>
+            </div>
+            <div class="componente-abas" data-abas>
+                <div class="abas-direitos" role="tablist" aria-label="Direitos fundamentais">
+                    <button type="button" class="aba-btn" role="tab" id="dir-educacao-tab" aria-controls="dir-educacao" aria-selected="true">Educação</button>
+                    <button type="button" class="aba-btn" role="tab" id="dir-saude-tab" aria-controls="dir-saude" aria-selected="false" tabindex="-1">Saúde</button>
+                    <button type="button" class="aba-btn" role="tab" id="dir-juventude-tab" aria-controls="dir-juventude" aria-selected="false" tabindex="-1">Juventude</button>
+                    <button type="button" class="aba-btn" role="tab" id="dir-ambiente-tab" aria-controls="dir-ambiente" aria-selected="false" tabindex="-1">Meio ambiente</button>
+                    <button type="button" class="aba-btn" role="tab" id="dir-voto-tab" aria-controls="dir-voto" aria-selected="false" tabindex="-1">Voto e igualdade</button>
+                </div>
+                <div class="painel-direito" role="tabpanel" id="dir-educacao" aria-labelledby="dir-educacao-tab">
+                    <h3>Educação e desenvolvimento humano</h3><p>A educação é direito de todos e dever do Estado e da família, voltada ao pleno desenvolvimento da pessoa e ao exercício da cidadania.</p>
+                </div>
+                <div class="painel-direito" role="tabpanel" id="dir-saude" aria-labelledby="dir-saude-tab" hidden>
+                    <h3>Saúde para todos</h3><p>A saúde é direito de todos e dever do Estado, garantida por políticas sociais e econômicas.</p>
+                </div>
+                <div class="painel-direito" role="tabpanel" id="dir-juventude" aria-labelledby="dir-juventude-tab" hidden>
+                    <h3>Prioridade à juventude</h3><p>Crianças, adolescentes e jovens têm direito à proteção integral, à saúde, à educação, ao lazer e à dignidade.</p>
+                </div>
+                <div class="painel-direito" role="tabpanel" id="dir-ambiente" aria-labelledby="dir-ambiente-tab" hidden>
+                    <h3>Meio ambiente equilibrado</h3><p>Todos têm direito a um meio ambiente equilibrado, essencial à qualidade de vida das gerações presentes e futuras.</p>
+                </div>
+                <div class="painel-direito" role="tabpanel" id="dir-voto" aria-labelledby="dir-voto-tab" hidden>
+                    <h3>Igualdade e participação</h3><p>Todos são iguais perante a lei. O poder do povo se expressa pelo voto universal, direto e secreto.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="compreender" class="etapa" aria-labelledby="t-compreender">
+            <div class="marcador-etapa"><span class="ponto-cor vermelho-ponto"></span><span class="nome-etapa">Etapa 2 · Compreender</span></div>
+            <h2 id="t-compreender">Como chegamos até aqui?</h2>
+            <p class="lead-etapa">Os direitos de hoje foram conquistados com luta e organização social.</p>
+            <div class="guia guia-sociologia">
+                <div class="guia-figura"><img src="assets/geovana-talk.png" alt="Geovana falando" class="guia-img" data-inicial="G"><span class="guia-rotulo">Sociologia</span></div>
+                <p class="balao">Nenhum direito caiu do céu. Cada marco foi conquistado por pessoas organizadas.</p>
+            </div>
+            <ol class="linha-trilha">
+                <li class="passo-historico"><button type="button" class="passo-botao" aria-expanded="false" aria-controls="marco-antes"><span class="data-badge">Antes de 1888</span><span>Cidadania restrita</span><span class="passo-seta" aria-hidden="true">+</span></button><div class="passo-detalhe" id="marco-antes" hidden><p>Homens ricos e proprietários concentravam direitos políticos. Mulheres e pessoas escravizadas tinham participação limitada ou eram excluídas.</p></div></li>
+                <li class="passo-historico"><button type="button" class="passo-botao" aria-expanded="false" aria-controls="marco-1888"><span class="data-badge">1888</span><span>Fim da escravidão</span><span class="passo-seta" aria-hidden="true">+</span></button><div class="passo-detalhe" id="marco-1888" hidden><p>A Lei Áurea encerrou o regime escravocrata formal no Brasil, sem garantir por si só inclusão social e oportunidades reais.</p></div></li>
+                <li class="passo-historico"><button type="button" class="passo-botao" aria-expanded="false" aria-controls="marco-1932"><span class="data-badge">1932</span><span>Voto feminino</span><span class="passo-seta" aria-hidden="true">+</span></button><div class="passo-detalhe" id="marco-1932" hidden><p>O Código Eleitoral reconheceu o direito das mulheres de votar, após anos de organização e mobilização.</p></div></li>
+                <li class="passo-historico"><button type="button" class="passo-botao" aria-expanded="false" aria-controls="marco-1988"><span class="data-badge">1988</span><span>Constituição Cidadã</span><span class="passo-seta" aria-hidden="true">+</span></button><div class="passo-detalhe" id="marco-1988" hidden><p>A Constituição consolidou direitos sociais, voto universal e maior participação popular na vida democrática.</p></div></li>
+            </ol>
+        </section>
+
+        <section id="questionar" class="etapa" aria-labelledby="t-questionar">
+            <div class="marcador-etapa"><span class="ponto-cor verde-ponto"></span><span class="nome-etapa">Etapa 3 · Questionar</span></div>
+            <h2 id="t-questionar">Os desafios ainda existem</h2>
+            <p class="lead-etapa">Ter direitos previstos em lei não garante acesso igual na prática.</p>
+            <div class="guia guia-sociologia">
+                <div class="guia-figura"><img src="assets/geovana-talk.png" alt="Geovana falando" class="guia-img" data-inicial="G"><span class="guia-rotulo">Sociologia</span></div>
+                <p class="balao">A lei existe, mas o acesso ainda não é igual para todo mundo.</p>
+            </div>
+            <div class="faixa-desafios">
+                <div class="desafio-linha"><strong>Desigualdade social e econômica</strong><span>Diferenças profundas de renda e condições de vida.</span></div>
+                <div class="desafio-linha"><strong>Racismo e discriminação</strong><span>Preconceitos limitam espaços e oportunidades.</span></div>
+                <div class="desafio-linha"><strong>Violência e falta de segurança</strong><span>Afetam a tranquilidade das comunidades.</span></div>
+                <div class="desafio-linha"><strong>Baixa participação política</strong><span>Pode reduzir a presença da população nas decisões.</span></div>
+                <div class="desafio-linha"><strong>Acesso desigual a serviços</strong><span>Direitos garantidos no papel nem sempre chegam a todos.</span></div>
+            </div>
+        </section>
+
+        <section id="propor" class="etapa" aria-labelledby="t-propor">
+            <div class="marcador-etapa"><span class="ponto-cor roxo-ponto"></span><span class="nome-etapa">Etapa 4 · Propor</span></div>
+            <h2 id="t-propor">Propostas de lei da juventude</h2>
+            <p class="lead-etapa">Maria, Millena e Geovana elaboraram duas propostas estudantis ligadas à saúde mental e ao meio ambiente.</p>
+            <p class="aviso-proposta" role="note"><strong>Proposta elaborada por estudantes. Não é lei em vigor.</strong></p>
+            <div class="portais-proposta">
+                <a class="portal-card roxo" href="juventude-viva.html"><strong>Juventude Viva</strong><span>Proposta de Projeto de Lei nº 18/2026</span><span>Saúde mental e bem-estar dos jovens →</span></a>
+                <a class="portal-card verde" href="herdeiros-do-planeta.html"><strong>Herdeiros do Planeta</strong><span>Proposta de Projeto de Lei nº 19/2026</span><span>Direito ambiental e responsabilidade intergeracional →</span></a>
+            </div>
+        </section>
+
+        <section id="apoio" class="etapa" aria-labelledby="t-apoio">
+            <div class="marcador-etapa"><span class="ponto-cor azul-ponto"></span><span class="nome-etapa">Etapa 5 · Apoio e Oportunidades</span></div>
+            <h2 id="t-apoio">Onde buscar ajuda e novas chances</h2>
+            <p class="lead-etapa">Conhecer seus direitos é o primeiro passo. Saiba onde encontrar canais oficiais.</p>
+            <h3 class="titulo-secao-apoio">Saúde mental</h3>
+            <div class="grid-oportunidades">
+                <article class="card-oportunidade borda-azul"><h3>CVV - Apoio emocional</h3><p>Apoio emocional e prevenção do suicídio.</p><a class="link-oficial" href="https://www.cvv.org.br/" target="_blank" rel="noopener">Acessar o CVV</a></article>
+                <article class="card-oportunidade borda-azul"><h3>CAPS e UBS</h3><p>Atendimento psicológico gratuito pelo SUS. Procure uma UBS ou um CAPS.</p><a class="link-oficial" href="https://www.gov.br/saude/pt-br/acesso-a-informacao/acoes-e-programas/caps" target="_blank" rel="noopener">Rede de Saúde Mental</a></article>
+            </div>
+            <h3 class="titulo-secao-apoio">Educação e direitos</h3>
+            <div class="acordeoes-oportunidades">
+                <details><summary>Pé-de-Meia</summary><div class="conteudo-oportunidade"><p>Consulte as informações oficiais sobre o programa de incentivo à permanência no ensino médio.</p><a class="link-oficial" href="https://www.gov.br/mec/pt-br/pe-de-meia" target="_blank" rel="noopener">Site oficial do MEC</a></div></details>
+                <details><summary>ENEM, SISU, PROUNI e FIES</summary><div class="conteudo-oportunidade"><p>Portais oficiais para acessar o ensino superior e modalidades de apoio estudantil.</p><a class="link-oficial" href="https://acessounico.mec.gov.br/" target="_blank" rel="noopener">Portal Único de Acesso</a></div></details>
+                <details><summary>Disque 100</summary><div class="conteudo-oportunidade"><p>Canal para denúncia de violações de direitos humanos.</p><a class="link-oficial" href="https://www.gov.br/mdh/pt-br/ondh/disque-100" target="_blank" rel="noopener">Saiba mais</a></div></details>
+            </div>
+        </section>
+
+        <section id="participar" class="etapa" aria-labelledby="t-participar">
+            <div class="marcador-etapa"><span class="ponto-cor laranja-ponto"></span><span class="nome-etapa">Etapa 6 · Participar</span></div>
+            <h2 id="t-participar">A cidadania também começa com você</h2>
+            <p class="lead-etapa">Transformar ideias em ação passa por espaços próximos da juventude e da comunidade.</p>
+            <div class="guia guia-acao"><div class="guia-figura"><img src="assets/maria-aceno.png" alt="Maria acenando" class="guia-img" data-inicial="M"><span class="guia-rotulo">Proposta e Ação</span></div><p class="balao">Dá para começar pequeno: um grêmio, um conselho ou uma ação no bairro.</p></div>
+            <ul class="lista-caminhos">
+                <li><strong>Grêmios estudantis:</strong> debater pautas e representar estudantes.</li>
+                <li><strong>Conselhos e espaços de juventude:</strong> acompanhar políticas públicas.</li>
+                <li><strong>Câmara Municipal:</strong> acompanhar propostas locais.</li>
+                <li><strong>Iniciativas comunitárias:</strong> participar de ações sociais e ambientais.</li>
+            </ul>
+        </section>
+
+        <section id="fontes" class="etapa" aria-labelledby="t-fontes">
+            <div class="marcador-etapa"><span class="ponto-cor roxo-ponto"></span><span class="nome-etapa">Etapa 7 · Fontes</span></div>
+            <h2 id="t-fontes">Referências do trabalho</h2>
+            <details><summary>Constituição e legislação oficial</summary><ul class="lista-fontes">
+                <li><a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm" target="_blank" rel="noopener">Constituição da República Federativa do Brasil de 1988</a></li>
+                <li><a href="https://www.planalto.gov.br/ccivil_03/leis/lim/lim3353.htm" target="_blank" rel="noopener">Lei Áurea - Lei nº 3.353/1888</a></li>
+                <li><a href="https://www.planalto.gov.br/ccivil_03/decreto/1930-1949/d21076.htm" target="_blank" rel="noopener">Código Eleitoral de 1932 - Decreto nº 21.076</a></li>
+                <li><a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm" target="_blank" rel="noopener">Consolidação das Leis do Trabalho</a></li>
+                <li><a href="https://www.planalto.gov.br/ccivil_03/leis/l8069.htm" target="_blank" rel="noopener">Estatuto da Criança e do Adolescente</a></li>
+                <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12852.htm" target="_blank" rel="noopener">Estatuto da Juventude</a></li>
+            </ul></details>
+            <details><summary>Propostas elaboradas pelo grupo</summary><div class="conteudo-oportunidade"><p>Propostas nº 18/2026 e nº 19/2026, elaboradas por Maria, Millena e Geovana em Araucária - PR, outubro de 2026.</p></div></details>
+        </section>
+    </main>
+
+    <footer class="rodape-trilha">
+        <p><strong>Trilha da Cidadania e Juventude</strong></p>
+        <p>Maria, Millena e Geovana · Araucária - PR · outubro de 2026</p>
+        <p>Projeto informativo estático. As propostas não são leis em vigor.</p>
+        <a class="voltar-topo" href="#topo">Voltar ao topo</a>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
