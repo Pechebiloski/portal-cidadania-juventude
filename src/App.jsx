@@ -3,6 +3,7 @@ import {
   ArrowRight,
   BookOpen,
   CalendarDays,
+  ChevronDown,
   ExternalLink as ExternalLinkGlyph,
   GraduationCap,
   HeartHandshake,
@@ -14,7 +15,7 @@ import {
   Users,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import mariaAceno from '../assets/maria-aceno.png';
+import { optimizedPoster } from '../assets/optimized/manifest.js';
 import AppIcon from './components/AppIcon.jsx';
 import Character from './components/Character.jsx';
 import Journey from './components/Journey.jsx';
@@ -92,13 +93,13 @@ function Header() {
             <p className="hero-art-title">Suas guias nesta trilha</p>
             <div className="hero-characters">
               <div className="hero-character hero-millena">
-                <Character person="milena" alt="Millena" />
+                <Character person="milena" alt="Millena" priority />
               </div>
               <div className="hero-character hero-geovana">
-                <Character person="geovana" alt="Geovana" />
+                <Character person="geovana" alt="Geovana" priority />
               </div>
               <div className="hero-character hero-maria">
-                <Character person="maria" alt="Maria" />
+                <Character person="maria" alt="Maria" priority />
               </div>
             </div>
             <blockquote>“Ser cidadão é mais do que ter direitos: é também lutar por eles.”</blockquote>
@@ -116,6 +117,54 @@ function SectionHeading({ label, title, description, id }) {
       <h2 id={id}>{title}</h2>
       {description && <p>{description}</p>}
     </div>
+  );
+}
+
+function MobileNavigation({ activeSection, visitedSections }) {
+  const activeEntry = navigation.find(([id]) => id === activeSection);
+  const activeLabel = activeEntry?.[1] ?? 'Jornada gamificada';
+  const ActiveIcon = sectionIcons[activeSection] ?? Play;
+
+  function closeMenu(event) {
+    event.currentTarget.closest('details')?.removeAttribute('open');
+  }
+
+  return (
+    <details className="mobile-navigation">
+      <summary>
+        <span className="mobile-navigation-label">Agora</span>
+        <span className="mobile-navigation-current">
+          <AppIcon icon={ActiveIcon} size="small" />
+          {activeLabel}
+        </span>
+        <AppIcon className="mobile-navigation-chevron" icon={ChevronDown} size="small" />
+      </summary>
+      <nav aria-label="Acesso rápido às etapas">
+        <a
+          className={activeSection === 'trilha' ? 'is-current' : visitedSections.has('trilha') ? 'is-visited' : ''}
+          href="#trilha"
+          aria-current={activeSection === 'trilha' ? 'step' : undefined}
+          onClick={closeMenu}
+        >
+          <b>•</b><AppIcon icon={Play} size="small" />Jornada gamificada
+        </a>
+        {navigation.map(([id, label], index) => {
+          const Icon = sectionIcons[id];
+          const current = activeSection === id;
+          return (
+            <a
+              className={current ? 'is-current' : visitedSections.has(id) ? 'is-visited' : ''}
+              href={`#${id}`}
+              key={id}
+              aria-current={current ? 'step' : undefined}
+              onClick={closeMenu}
+            >
+              <b>{index + 1}</b><AppIcon icon={Icon} size="small" />{label}
+            </a>
+          );
+        })}
+      </nav>
+    </details>
   );
 }
 
@@ -255,7 +304,7 @@ function PresentationSection() {
         description="Assista à apresentação em vídeo. Se o arquivo não estiver disponível, use a transcrição abaixo."
       />
       <div className="video-frame">
-        <video controls preload="metadata" poster={mariaAceno}>
+        <video controls preload="metadata" poster={optimizedPoster}>
           <source src="/video/apresentacao.mp4" type="video/mp4" />
           Seu navegador não suporta vídeo HTML. Leia a transcrição disponível nesta página.
         </video>
@@ -405,6 +454,7 @@ function Footer() {
 export default function App() {
   const [proposal, setProposal] = useState(getProposalFromLocation);
   const [activeSection, setActiveSection] = useState('trilha');
+  const [visitedSections, setVisitedSections] = useState(() => new Set());
 
   function navigate(route) {
     const url = new URL(window.location.href);
@@ -438,8 +488,28 @@ export default function App() {
     if (!('IntersectionObserver' in window)) return undefined;
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries.find((entry) => entry.isIntersecting);
-        if (visible) setActiveSection(visible.target.id);
+        const journey = document.getElementById('trilha');
+        if (
+          window.innerWidth >= 1000 &&
+          journey &&
+          window.scrollY < journey.offsetTop - window.innerHeight * 0.55
+        ) {
+          setActiveSection('trilha');
+          return;
+        }
+        const readingLine = window.innerHeight * 0.2;
+        const visibleSection =
+          sections.find((section) => {
+            const bounds = section.getBoundingClientRect();
+            return bounds.top <= readingLine && bounds.bottom > readingLine;
+          }) ?? sections.find((section) => section.getBoundingClientRect().top > readingLine);
+        if (!visibleSection) return;
+
+        setActiveSection(visibleSection.id);
+        setVisitedSections((current) => {
+          if (current.has(visibleSection.id)) return current;
+          return new Set(current).add(visibleSection.id);
+        });
       },
       { rootMargin: '-15% 0px -70% 0px', threshold: 0 },
     );
@@ -454,9 +524,10 @@ export default function App() {
   return (
     <div className="site-shell">
       <Header />
+      <MobileNavigation activeSection={activeSection} visitedSections={visitedSections} />
       <nav className="stage-nav" aria-label="Jornada e etapas do portal">
         <a
-          className="stage-nav-journey"
+          className={`stage-nav-journey${visitedSections.has('trilha') ? ' is-visited' : ''}`}
           href="#trilha"
           aria-current={activeSection === 'trilha' ? 'step' : undefined}
         >
@@ -467,7 +538,12 @@ export default function App() {
           const Icon = sectionIcons[id];
           const current = activeSection === id;
           return (
-            <a href={`#${id}`} key={id} aria-current={current ? 'step' : undefined}>
+            <a
+              className={visitedSections.has(id) ? 'is-visited' : undefined}
+              href={`#${id}`}
+              key={id}
+              aria-current={current ? 'step' : undefined}
+            >
               <b>{index + 1}</b>
               <AppIcon icon={Icon} size="small" />
               {label}

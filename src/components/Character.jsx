@@ -8,24 +8,36 @@ import milenaWow from '../../assets/milenawow.png';
 import geovanaHappy from '../../assets/geovana-smile-nobg.png';
 import geovanaTalk from '../../assets/geovana-talk.png';
 import geovanaWow from '../../assets/geovana-wow.png';
+import { optimizedImages } from '../../assets/optimized/manifest.js';
+
+function imageAsset(src, name) {
+  return { src, variants: optimizedImages[name] };
+}
+
+function createSrcSet(variants = []) {
+  return variants.map(({ src, width }) => `${src} ${width}w`).join(', ');
+}
 
 export const characterPoses = {
   maria: {
-    hero: mariaSticker,
-    talk: mariaTalk,
-    wow: mariaWow,
+    hero: imageAsset(mariaSticker, 'mariastckersalt.png'),
+    compactHero: imageAsset(mariaTalk, 'maria-talk.png'),
+    talk: imageAsset(mariaTalk, 'maria-talk.png'),
+    wow: imageAsset(mariaWow, 'mariawuw.png'),
     initial: 'M',
   },
   milena: {
-    hero: milenaHappy,
-    talk: milenaTalk,
-    wow: milenaWow,
+    hero: imageAsset(milenaHappy, 'milenahappystcker.png'),
+    compactHero: imageAsset(milenaTalk, 'milena-vogal.png'),
+    talk: imageAsset(milenaTalk, 'milena-vogal.png'),
+    wow: imageAsset(milenaWow, 'milenawow.png'),
     initial: 'M',
   },
   geovana: {
-    hero: geovanaHappy,
-    talk: geovanaTalk,
-    wow: geovanaWow,
+    hero: imageAsset(geovanaHappy, 'geovana-smile-nobg.png'),
+    compactHero: imageAsset(geovanaHappy, 'geovana-smile-nobg.png'),
+    talk: imageAsset(geovanaTalk, 'geovana-talk.png'),
+    wow: imageAsset(geovanaWow, 'geovana-wow.png'),
     initial: 'G',
   },
 };
@@ -35,13 +47,18 @@ export default function Character({
   pose = 'hero',
   alt,
   className = '',
+  priority = false,
+  sizes = '(max-width: 999px) 28vw, (max-width: 1600px) 13vw, 10vw',
 }) {
   const character = characterPoses[person] ?? characterPoses.maria;
-  const src = character[pose] ?? character.hero;
+  const currentImage = character[pose] ?? character.hero;
+  const compactImage = pose === 'hero' ? character.compactHero : undefined;
+  const src = currentImage.src;
+  const compactSrc = compactImage?.src;
   const accessibleName = alt ?? person;
   const [failedSources, setFailedSources] = useState(() => new Set());
 
-  if (failedSources.has(src)) {
+  if (failedSources.has(src) || (compactSrc && failedSources.has(compactSrc))) {
     return (
       <span className={`character-fallback ${className}`} role="img" aria-label={accessibleName}>
         {character.initial}
@@ -49,14 +66,44 @@ export default function Character({
     );
   }
 
-  return (
+  const image = (
     <img
       className={`character-image ${className}`}
       src={src}
       alt={accessibleName}
-      onError={() => setFailedSources((current) => new Set(current).add(src))}
-      loading={pose === 'hero' ? 'eager' : 'lazy'}
+      onError={() => setFailedSources((current) => new Set([...current, src, ...(compactSrc ? [compactSrc] : [])]))}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={priority ? 'high' : 'auto'}
       decoding="async"
+      sizes={sizes}
     />
+  );
+
+  return (
+    <picture className="character-picture">
+      {compactImage?.variants?.avif?.length > 0 && (
+        <source
+          media="(max-width: 999px)"
+          type="image/avif"
+          srcSet={createSrcSet(compactImage.variants.avif)}
+          sizes={sizes}
+        />
+      )}
+      {compactImage?.variants?.webp?.length > 0 && (
+        <source
+          media="(max-width: 999px)"
+          type="image/webp"
+          srcSet={createSrcSet(compactImage.variants.webp)}
+          sizes={sizes}
+        />
+      )}
+      {currentImage.variants?.avif?.length > 0 && (
+        <source type="image/avif" srcSet={createSrcSet(currentImage.variants.avif)} sizes={sizes} />
+      )}
+      {currentImage.variants?.webp?.length > 0 && (
+        <source type="image/webp" srcSet={createSrcSet(currentImage.variants.webp)} sizes={sizes} />
+      )}
+      {image}
+    </picture>
   );
 }

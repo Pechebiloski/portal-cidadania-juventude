@@ -1,0 +1,375 @@
+[
+  {
+    "original": "mariastckersalt.png",
+    "originalBytes": 1834660,
+    "width": 1087,
+    "height": 2566,
+    "hasAlpha": true,
+    "isPoster": false,
+    "variants": {
+      "avif": [
+        {
+          "variable": "optimizedImage0",
+          "width": 260,
+          "bytes": 21716,
+          "filename": "mariastckersalt-260.avif"
+        },
+        {
+          "variable": "optimizedImage2",
+          "width": 520,
+          "bytes": 43585,
+          "filename": "mariastckersalt-520.avif"
+        },
+        {
+          "variable": "optimizedImage4",
+          "width": 780,
+          "bytes": 69483,
+          "filename": "mariastckersalt-780.avif"
+        }
+      ],
+      "webp": [
+        {
+          "variable": "optimizedImage1",
+          "width": 260,
+          "bytes": 43176,
+          "filename": "mariastckersalt-260.webp"
+        },
+        {
+          "variable": "optimizedImage3",
+          "width": 520,
+          "bytes": 97284,
+          "filename": "mariastckersalt-520.webp"
+        },
+        {
+          "variable": "optimizedImage5",
+          "width": 780,
+          "bytes": 155462,
+          "filename": "mariastckersalt-780.webp"
+        }
+      ]
+    }
+  },
+  {
+    "original": "maria-talk.png",
+    "originalBytes": 75913,
+    "width": 260,
+    "height": 347,
+    "hasAlpha": true,
+    "isPoster": false,
+    "variants": {
+      "avif": [
+        {
+          "variable": "optimizedImage6",
+          "width": 260,
+          "bytes": 9486,
+          "filename": "maria-talk-260.avif"
+        }
+      ],
+      "webp": [
+        {
+          "variable": "optimizedImage7",
+          "width": 260,
+          "bytes": 12820,
+          "filename": "maria-talk-260.webp"
+        }
+      ]
+    }
+  },
+  {
+    "original": "mariawuw.png",
+    "originalBytes": 1240897,
+    "width": 988,
+    "height": 2492,
+    "hasAlpha": true,
+    "isPoster": false,
+    "variants": {
+      "avif": [
+        {
+          "variable": "optimizedImage8",
+          "width": 260,
+          "bytes": 20109,
+          "filename": "mariawuw-260.avif"
+        },
+        {
+          "variable": "optimizedImage10",
+          "width": 520,
+          "bytes": 37101,
+          "filename": "mariawuw-520.avif"
+        },
+        {
+          "variable": "optimizedImage12",
+          "width": 780,
+          "bytes": 60381,
+          "filename": "mariawuw-780.avif"
+        }
+      ],
+      "webp": [
+        {
+          "variable": "optimizedImage9",
+          "width": 260,
+          "bytes": 43522,
+          "filename": "mariawuw-260.webp"
+        },
+        {
+          "variable": "optimizedImage11",
+          "width": 520,
+          "bytes": 103692,
+          "filename": "mariawuw-520.webp"
+        },
+        {
+          "variable": "optimizedImage13",
+          "width": 780,
+          "bytes": 167014,
+          "filename": "mariawuw-780.webp"
+        }
+      ]
+    }
+  },
+  {
+    "original": "milenahappystcker.png",
+    "originalBytes": 1117802,
+    "width": 1162,
+    "height": 1631,
+    "hasAlpha": true,
+    "isPoster": false,
+    "variants": {
+      "avif": [
+        {
+          "variable": "optimizedImage14",
+          "width": 260,
+          "bytes": 13755,
+          "filename": "milenahappystcker-260.avif"
+        },
+        {
+          "variable": "optimizedImage16",
+          "width": 520,
+          "bytes": 25257,
+          "filename": "milenahappystcker-520.avif"
+        },
+        {
+          "variable": "optimizedImage18",
+          "width": 780,
+          "bytes": 38775,
+          "filename": "milenahappystcker-780.avif"
+        }
+      ],
+      "webp": [
+        {
+          "variable": "optimizedImage15",
+          "width": 260,
+          "bytes": 23828,
+          "filename": "milenahappystcker-260.webp"
+        },
+        {
+          "variable": "optimizedImage17",
+          "width": 520,
+          "bytes": 51632,
+          "filename": "milenahappystcker-520.webp"
+        },
+        {
+          "variable": "optimizedImage19",
+          "width": 780,
+          "bytes": 83176,
+          "filename": "milenahappystcker-780.webp"
+        }
+      ]
+    }
+  },
+  {
+    "original": "milena-vogal.png",
+    "originalBytes": 59575,
+    "width": 260,
+    "height": 347,
+    "hasAlpha": true,
+    "isPoster": false,
+    "variants": {
+      "avif": [
+        {
+          "variable": "optimizedImage20",
+          "width": 260,
+          "bytes": 6977,
+          "filename": "milena-vogal-260.avif"
+        }
+      ],
+      "webp": [
+        {
+          "variable": "optimizedImage21",
+          "width": 260,
+          "bytes": 10478,
+          "filename": "milena-vogal-260.webp"
+        }
+      ]
+    }
+  },
+  {
+    "original": "milenawow.png",
+    "originalBytes": 1063232,
+    "width": 1080,
+    "height": 2190,
+    "hasAlpha": true,
+    "isPoster": false,
+    "variants": {
+      "avif": [
+        {
+          "variable": "optimizedImage22",
+          "width": 260,
+          "bytes": 14965,
+          "filename": "milenawow-260.avif"
+        },
+        {
+          "variable": "optimizedImage24",
+          "width": 520,
+          "bytes": 29187,
+          "filename": "milenawow-520.avif"
+        },
+        {
+          "variable": "optimizedImage26",
+          "width": 780,
+          "bytes": 47031,
+          "filename": "milenawow-780.avif"
+        }
+      ],
+      "webp": [
+        {
+          "variable": "optimizedImage23",
+          "width": 260,
+          "bytes": 27774,
+          "filename": "milenawow-260.webp"
+        },
+        {
+          "variable": "optimizedImage25",
+          "width": 520,
+          "bytes": 59554,
+          "filename": "milenawow-520.webp"
+        },
+        {
+          "variable": "optimizedImage27",
+          "width": 780,
+          "bytes": 96010,
+          "filename": "milenawow-780.webp"
+        }
+      ]
+    }
+  },
+  {
+    "original": "geovana-smile-nobg.png",
+    "originalBytes": 59399,
+    "width": 260,
+    "height": 347,
+    "hasAlpha": true,
+    "isPoster": false,
+    "variants": {
+      "avif": [
+        {
+          "variable": "optimizedImage28",
+          "width": 260,
+          "bytes": 8354,
+          "filename": "geovana-smile-nobg-260.avif"
+        }
+      ],
+      "webp": [
+        {
+          "variable": "optimizedImage29",
+          "width": 260,
+          "bytes": 11868,
+          "filename": "geovana-smile-nobg-260.webp"
+        }
+      ]
+    }
+  },
+  {
+    "original": "geovana-talk.png",
+    "originalBytes": 60214,
+    "width": 260,
+    "height": 347,
+    "hasAlpha": true,
+    "isPoster": false,
+    "variants": {
+      "avif": [
+        {
+          "variable": "optimizedImage30",
+          "width": 260,
+          "bytes": 8466,
+          "filename": "geovana-talk-260.avif"
+        }
+      ],
+      "webp": [
+        {
+          "variable": "optimizedImage31",
+          "width": 260,
+          "bytes": 11886,
+          "filename": "geovana-talk-260.webp"
+        }
+      ]
+    }
+  },
+  {
+    "original": "geovana-wow.png",
+    "originalBytes": 1059765,
+    "width": 798,
+    "height": 2061,
+    "hasAlpha": true,
+    "isPoster": false,
+    "variants": {
+      "avif": [
+        {
+          "variable": "optimizedImage32",
+          "width": 260,
+          "bytes": 17444,
+          "filename": "geovana-wow-260.avif"
+        },
+        {
+          "variable": "optimizedImage34",
+          "width": 520,
+          "bytes": 38176,
+          "filename": "geovana-wow-520.avif"
+        },
+        {
+          "variable": "optimizedImage36",
+          "width": 780,
+          "bytes": 64453,
+          "filename": "geovana-wow-780.avif"
+        }
+      ],
+      "webp": [
+        {
+          "variable": "optimizedImage33",
+          "width": 260,
+          "bytes": 31080,
+          "filename": "geovana-wow-260.webp"
+        },
+        {
+          "variable": "optimizedImage35",
+          "width": 520,
+          "bytes": 68430,
+          "filename": "geovana-wow-520.webp"
+        },
+        {
+          "variable": "optimizedImage37",
+          "width": 780,
+          "bytes": 114714,
+          "filename": "geovana-wow-780.webp"
+        }
+      ]
+    }
+  },
+  {
+    "original": "maria-aceno.png",
+    "originalBytes": 1443069,
+    "width": 1262,
+    "height": 2583,
+    "hasAlpha": true,
+    "isPoster": true,
+    "variants": {
+      "avif": [],
+      "webp": [
+        {
+          "variable": "optimizedImage38",
+          "width": 780,
+          "bytes": 102398,
+          "filename": "maria-aceno.webp"
+        }
+      ]
+    }
+  }
+]

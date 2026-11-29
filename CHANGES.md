@@ -96,3 +96,23 @@
 - `Character` preserva `alt=""` para ilustrações decorativas; o retorno ao topo das propostas agora aponta para um destino existente.
 - Preservados quiz, abas, mapas, armazenamento local, reinicialização e textos das propostas.
 - Registrada para etapa posterior a otimização responsiva de algumas artes de alta resolução; os arquivos originais foram preservados.
+
+## Etapa 4 — Redesign visual e interatividade responsiva — 29/11/2026
+
+- Recomposta a abertura como capa editorial ilustrada, com textura de papel, camadas de adesivo e hierarquia tipográfica ampliada.
+- Redesenhada a navegação desktop em faixa compacta numerada, com estados ativo e visitado; as oito etapas e suas âncoras foram preservadas.
+- Transformadas as oito paradas em um percurso editorial assimétrico, com destaque para etapa atual, concluídas, progresso e reinicialização.
+- Refeito o álbum como folha de coleção ilustrada, com expressões variadas existentes, espaços de figurinhas e títulos sem quebra no meio das palavras.
+- Incluída personagem no encerramento; a capa usa prioridade de carregamento e variantes compactas já existentes em celular, enquanto imagens abaixo da dobra são carregadas sob demanda.
+- Criado menu recolhível para celular, com seção atual, acessos numerados e indicação de itens visitados; cartões e percurso reorganizados para toque.
+- Figurinhas conquistadas agora abrem uma visualização ampliada; a conquista mais recente recebe destaque acessível.
+- Estados de toque, quiz, álbum e progresso mantêm retorno visual e suporte a movimento reduzido.
+- Preservados arquivos originais de arte, conteúdo estudantil e lógica do progresso.
+## Etapa 5 — Otimização de imagens e desempenho — 29/11/2026
+
+- Adicionada a dependência de desenvolvimento sharp e o comando reproduzível npm run optimize:images, que gera variantes AVIF/WebP responsivas e um manifesto para os dez arquivos usados pela interface; os originais permanecem intactos.
+- Geradas 39 versões derivadas em assets/optimized/ (38 variantes responsivas de personagens e WebP do pôster); transparência e proporções foram preservadas.
+- Atualizados Character.jsx, Journey.jsx e App.jsx para servir formatos modernos com fallback original, seleção responsiva, carregamento sob demanda dos elementos fora da abertura e prioridade para personagens principais; o pôster usa WebP.
+- Os dez arquivos ativos somam 8.014.526 bytes originais. A menor variante AVIF de cada arte e o pôster WebP somam 223.670 bytes (redução potencial de 7.790.856 bytes; 97,21% nessa comparação por arquivo). O payload varia conforme viewport e imagens visíveis.
+- Comparação visual lado a lado não mostrou perda perceptível de transparência, contornos, nitidez, cor ou proporção.
+- npm run build concluído; testes no navegador em 375, 390, 430, 768, 1366 e 1920 px não encontraram imagens quebradas nem rolagem horizontal. Abas, pergunta/feedback, progresso e abertura de figurinha no álbum verificados. git diff --check verificado.

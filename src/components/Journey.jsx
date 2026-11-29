@@ -38,7 +38,17 @@ function ExternalOrInternalLink({ href, children }) {
   );
 }
 
-function StickerAlbum({ completed }) {
+function StickerAlbum({ completed, recentStickerId }) {
+  const stickerPoses = ['talk', 'wow', 'hero'];
+  const [selectedSticker, setSelectedSticker] = useState(null);
+  const stickerDialogRef = useRef(null);
+
+  useEffect(() => {
+    if (selectedSticker && stickerDialogRef.current && !stickerDialogRef.current.open) {
+      stickerDialogRef.current.showModal();
+    }
+  }, [selectedSticker]);
+
   return (
     <aside className="sticker-album" aria-labelledby="album-title">
       <div className="section-heading compact-heading">
@@ -46,26 +56,61 @@ function StickerAlbum({ completed }) {
         <h3 id="album-title">Seu álbum</h3>
       </div>
       <div className="album-grid">
-        {journeyStops.map((stop) => {
+        {journeyStops.map((stop, index) => {
           const earned = completed.includes(stop.id);
+          const newlyEarned = recentStickerId === stop.id;
+          const slotClass = `album-slot${earned ? ' earned' : ''}${newlyEarned ? ' is-newly-earned' : ''}`;
           return (
-            <div
-              className={`album-slot${earned ? ' earned' : ''}`}
-              key={stop.id}
-              aria-label={`${stop.title}: ${earned ? 'figurinha conquistada' : 'figurinha ainda não conquistada'}`}
-            >
+            <div className="album-entry" key={stop.id}>
               {earned ? (
-                <Character person={stop.sticker} pose="wow" alt="" />
+                <button
+                  className={slotClass}
+                  type="button"
+                  aria-label={`Ver figurinha conquistada: ${stop.title}`}
+                  aria-haspopup="dialog"
+                  onClick={() => setSelectedSticker({ ...stop, pose: stickerPoses[index % stickerPoses.length] })}
+                >
+                  <Character
+                    person={stop.sticker}
+                    pose={stickerPoses[index % stickerPoses.length]}
+                    alt=""
+                    sizes="(max-width: 999px) 42vw, (max-width: 1600px) 6vw, 5vw"
+                  />
+                  {newlyEarned && <span className="new-sticker-label" aria-label="Figurinha recém-conquistada" title="Figurinha recém-conquistada">Nova</span>}
+                  <span className="album-caption">{stop.title}</span>
+                </button>
               ) : (
-                <span className="sticker-silhouette" aria-hidden="true">
-                  ?
-                </span>
+                <div className={slotClass} role="img" aria-label={`${stop.title}: figurinha ainda não conquistada`}>
+                  <span className="sticker-silhouette" aria-hidden="true">?</span>
+                  <span className="album-caption">{stop.title}</span>
+                </div>
               )}
-              <span className="album-caption">{stop.title}</span>
             </div>
           );
         })}
       </div>
+      <dialog
+        className="sticker-dialog"
+        ref={stickerDialogRef}
+        aria-labelledby="sticker-dialog-title"
+        onClose={() => setSelectedSticker(null)}
+      >
+        {selectedSticker && (
+          <>
+            <button className="icon-button" type="button" aria-label="Fechar figurinha" onClick={() => stickerDialogRef.current?.close()}>
+              <AppIcon icon={X} size="medium" />
+            </button>
+            <Character
+              person={selectedSticker.sticker}
+              pose={selectedSticker.pose}
+              alt={`Figurinha conquistada na etapa ${selectedSticker.title}`}
+              sizes="(max-width: 999px) 56vw, 12rem"
+            />
+            <h3 id="sticker-dialog-title">{selectedSticker.title}</h3>
+            <p>Figurinha conquistada</p>
+          </>
+        )}
+      </dialog>
     </aside>
   );
 }
@@ -81,6 +126,7 @@ export default function Journey({ onNavigate }) {
   const [phase, setPhase] = useState('reading');
   const [selectedAnswer, setSelectedAnswer] = useState(null);
   const [feedback, setFeedback] = useState(null);
+  const [recentStickerId, setRecentStickerId] = useState(null);
   const dialogRef = useRef(null);
   const triggerRef = useRef(null);
 
@@ -116,6 +162,7 @@ export default function Journey({ onNavigate }) {
   function submitAnswer() {
     if (!activeStop) return;
     if (feedback?.correct) {
+      setRecentStickerId(activeStop.id);
       completeStop(activeStop.id);
       closeStop();
       return;
@@ -168,7 +215,7 @@ export default function Journey({ onNavigate }) {
             );
           })}
         </div>
-        <StickerAlbum completed={completed} />
+        <StickerAlbum completed={completed} recentStickerId={recentStickerId} />
       </div>
 
       <div className="journey-progress" aria-live="polite">
@@ -303,6 +350,7 @@ export default function Journey({ onNavigate }) {
       </dialog>
       {completed.length === journeyStops.length && (
         <div className="completion-note" role="status">
+          <Character person="geovana" pose="wow" alt="Geovana" />
           <h3>Trilha concluída.</h3>
           <p>Confira as propostas e os canais de apoio, incluindo o CVV 188.</p>
           <button type="button" className="text-link" onClick={() => onNavigate('juventude-viva')}>
