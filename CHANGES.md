@@ -8,9 +8,9 @@
 - Ajustes para `prefers-reduced-motion` e imagens com filtro adesivo.
 
 ## Próximas atualizações
-- Validar visualmente as três páginas em um servidor local.
-- Confirmar a disponibilidade dos links oficiais externos.
-- Revisar o conteúdo em dispositivos móveis reais.
+- Confirmar páginas específicas oficiais ainda não disponíveis para captura direta.
+- Revisar visualmente em dispositivos móveis reais.
+- Incluir `video/apresentacao.mp4` no diretório `video/` quando o arquivo estiver disponível.
 
 ## Atualização concluída
 
@@ -20,3 +20,53 @@
 - Os textos dos Projetos de Lei 18/2026 e 19/2026 foram mantidos como conteúdo institucional.
 - Em todas as páginas existe o aviso: "Proposta elaborada por estudantes. Não é lei em vigor."
 - Toda referência de imagem principal usa a pasta `assets/` e o fallback por inicial continua ativo.
+- Restauradas as etapas Assistir, marco CLT de 1943 e data completa da Lei Áurea.
+- Restaurados artigos e voto juvenil. CVV 188 e Disque 100 aparecem em destaque; Conselho Tutelar e CRAS orientam procurar o serviço da cidade. SENAI/FIEP e Câmara de Araucária permanecem como espaços oficiais.
+- Textos literais dos artigos 18/2026 e 19/2026 transferidos para as abas internas, com Ementa e Justificativa completas.
+- Mapas receberam SVGs, estados de painel, conteúdo `noscript`, incisos e posições clicáveis.
+- Adicionados favicon, metadados Open Graph, theme color e página 404.
+- Geovana foi renomeada para `geovana-smile-nobg.png`.
+
+## Verificações externas em 29/11/2026
+- CVV: 188 gratuito, sigiloso e atendimento 24 horas.
+- MEC: página oficial do Pé-de-Meia conferida; valores não foram repetidos na interface.
+- Sistema FIEP/SENAI: página oficial de cursos técnicos gratuitos conferida.
+- Câmara Municipal de Araucária: site oficial conferido.
+
+## A confirmar
+- URLs específicos oficiais do Disque 100, Conselho Tutelar e CRAS.
+- Arquivo `video/apresentacao.mp4` e poster dedicado ainda não fornecidos.
+
+## Passo 5 — Jornada gamificada do hub
+- Adicionado caminho jogável com oito paradas, estados novo/atual/concluído e progressão local.
+- Implementadas duas paradas completas: Assistir e Conhecer, com micropassos, perguntas, feedback, fonte e figurinha.
+- Adicionado diálogo acessível com foco modal, fechamento por Esc e retorno ao botão da parada.
+- Adicionado álbum de oito posições e botão de recomeço.
+- Estado salvo em `localStorage` com fallback seguro; nenhuma informação é enviada ao servidor.
+- Sem JavaScript, as paradas aparecem como lista numerada com links às seções.
+
+### Fatos conferidos em 29/11/2026
+- Lei Áurea de 13/05/1888: https://www.planalto.gov.br/ccivil_03/leis/lim/lim3353.htm
+- Código Eleitoral de 1932: https://www.planalto.gov.br/ccivil_03/decreto/1930-1949/d21076.htm
+- Voto facultativo aos 16 e 17 anos e obrigatório a partir dos 18: Constituição, art. 14.
+- Meio ambiente equilibrado para gerações presentes e futuras: Constituição, art. 225.
+- CVV 188: gratuito, sigiloso e disponível 24 horas — https://www.cvv.org.br/
+
+### A confirmar
+- URLs específicas oficiais do Disque 100, Conselho Tutelar e CRAS.
+- Arquivo `video/apresentacao.mp4`.
+
+## Fase 1 — Revisão geral concluída
+- O texto das propostas nas páginas internas foi alinhado ao README, com Ementa, artigos, incisos e Justificativa completa.
+- Os painéis citam os incisos do Art. 3º. O painel de árvores usa avaliação ambiental; não afirma arborização como ação separada.
+- Foi mantida a linha “Caminho ilustrativo (a proposta não define uma ordem)”.
+- Apoio foi organizado em abas e inclui Maria como guia no card acolhedor.
+- Links e informações de apoio sem verificação específica foram removidos da publicação.
+- CVV 188 e Disque 100 aparecem em destaque. Conselho Tutelar e CRAS orientam procurar o serviço da cidade.
+- O marco 1943, a Lei Áurea de 13/05/1888, os artigos constitucionais e o bloco “No dia a dia” foram mantidos no hub.
+- O fallback sem JavaScript, os listeners separados e o scroll suave dos painéis foram preservados.
+
+## Apoio — itens solicitados
+- Adicionados CAPS/UBS, ENEM, SISU, PROUNI, FIES, CRAS e SAMU 192.
+- O SAMU 192 é apresentado apenas para emergências médicas.
+- Os cards remetem às páginas oficiais vigentes, sem publicar valores ou regras que possam mudar.

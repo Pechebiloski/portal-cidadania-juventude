@@ -1,0 +1,473 @@
+import {
+  ArrowDown,
+  ArrowRight,
+  BookOpen,
+  CalendarDays,
+  ExternalLink,
+  GraduationCap,
+  HeartHandshake,
+  HeartPulse,
+  Leaf,
+  Play,
+  ShieldCheck,
+  Sprout,
+  Users,
+} from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import mariaAceno from '../assets/maria-aceno.png';
+import Character from './components/Character.jsx';
+import Journey from './components/Journey.jsx';
+import MapExplorer from './components/MapExplorer.jsx';
+import ProposalPage from './components/ProposalPage.jsx';
+import Tabs from './components/Tabs.jsx';
+import {
+  challenges,
+  history,
+  LEGAL_NOTICE,
+  proposalData,
+  references,
+  rights,
+  supportTabs,
+} from './data/content.js';
+
+const navigation = [
+  ['conhecer', 'Conhecer'],
+  ['compreender', 'Compreender'],
+  ['questionar', 'Questionar'],
+  ['propor', 'Propor'],
+  ['assistir', 'Assistir'],
+  ['apoio', 'Apoio'],
+  ['participar', 'Participar'],
+  ['fontes', 'Fontes'],
+];
+
+const sectionIcons = {
+  conhecer: BookOpen,
+  compreender: CalendarDays,
+  questionar: ShieldCheck,
+  propor: Leaf,
+  assistir: Play,
+  apoio: HeartPulse,
+  participar: Users,
+  fontes: GraduationCap,
+};
+
+function getProposalFromLocation() {
+  const slug = new URLSearchParams(window.location.search).get('proposta');
+  if (slug === proposalData.juventude.route) return proposalData.juventude;
+  if (slug === proposalData.herdeiros.route) return proposalData.herdeiros;
+  return null;
+}
+
+function ExternalLink({ href, children, className = '' }) {
+  return (
+    <a className={className} href={href} target="_blank" rel="noopener noreferrer">
+      {children}
+    </a>
+  );
+}
+
+function Header() {
+  return (
+    <>
+      <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
+      <header className="hero" id="topo">
+        <div className="hero-inner">
+          <div className="hero-copy">
+            <span className="eyebrow">Projeto escolar · Araucária - PR</span>
+            <h1>Cidadania começa quando conhecemos nossos direitos.</h1>
+            <p>
+              Uma trilha aberta para conhecer direitos, compreender a história da participação
+              política e transformar ideias em propostas responsáveis.
+            </p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#conhecer">
+                Começar a trilha <ArrowDown size={18} aria-hidden="true" />
+              </a>
+              <a className="text-link" href="#propor">Ir para as propostas</a>
+            </div>
+          </div>
+          <aside className="hero-art" aria-label="Personagens que acompanham a trilha">
+            <p className="hero-art-title">Suas guias nesta trilha</p>
+            <div className="hero-characters">
+              <div className="hero-character hero-millena">
+                <Character person="milena" alt="Millena" />
+              </div>
+              <div className="hero-character hero-geovana">
+                <Character person="geovana" alt="Geovana" />
+              </div>
+              <div className="hero-character hero-maria">
+                <Character person="maria" alt="Maria" />
+              </div>
+            </div>
+            <blockquote>“Ser cidadão é mais do que ter direitos: é também lutar por eles.”</blockquote>
+          </aside>
+        </div>
+      </header>
+    </>
+  );
+}
+
+function SectionHeading({ label, title, description, id }) {
+  return (
+    <div className="section-heading">
+      {label && <span className="step-kicker">{label}</span>}
+      <h2 id={id}>{title}</h2>
+      {description && <p>{description}</p>}
+    </div>
+  );
+}
+
+function RightsSection() {
+  const tabs = rights.map((right) => ({
+    id: right.id,
+    label: right.label,
+    article: right.article,
+    content: (
+      <>
+        <h3>{right.title}</h3>
+        <p>{right.text}</p>
+        <p className="everyday-note"><strong>No dia a dia:</strong> {right.everyday}</p>
+      </>
+    ),
+  }));
+  return (
+    <section className="section-card stage-section" id="conhecer" aria-labelledby="rights-heading">
+      <SectionHeading
+        label="Etapa 1 · Conhecer"
+        title="O que é cidadania?"
+        id="rights-heading"
+        description="É o exercício de direitos e deveres civis, políticos e sociais. Conheça temas protegidos pela Constituição de 1988."
+      />
+      <div className="guide-note">
+        <Character person="milena" pose="talk" alt="Millena" />
+        <p>Pense nisto: de que adianta ter um direito se ninguém sabe que ele existe?</p>
+      </div>
+      <Tabs label="Direitos fundamentais" tabs={tabs} initialTab="educacao" />
+    </section>
+  );
+}
+
+function HistorySection() {
+  return (
+    <section className="section-card stage-section" id="compreender" aria-labelledby="history-heading">
+      <SectionHeading
+        label="Etapa 2 · Compreender"
+        title="Como chegamos até aqui?"
+        id="history-heading"
+        description="Os direitos de hoje foram conquistados com luta e organização social."
+      />
+      <div className="guide-note">
+        <Character person="geovana" pose="talk" alt="Geovana" />
+        <p>Nenhum direito caiu do céu. Cada marco foi conquistado por pessoas organizadas.</p>
+      </div>
+      <ol className="history-list">
+        {history.map((item) => (
+          <li key={item.id}>
+            <details>
+              <summary>
+                <span className="date-badge">{item.date}</span>
+                <strong>{item.title}</strong>
+              </summary>
+              <p>{item.detail}</p>
+            </details>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function ChallengeSection() {
+  return (
+    <section className="section-card stage-section" id="questionar" aria-labelledby="challenge-heading">
+      <SectionHeading
+        label="Etapa 3 · Questionar"
+        title="Os desafios ainda existem"
+        id="challenge-heading"
+        description="Ter direitos previstos em lei não garante acesso igual na prática."
+      />
+      <div className="guide-note">
+        <Character person="geovana" pose="talk" alt="Geovana" />
+        <p>A lei existe, mas o acesso ainda não é igual para todo mundo.</p>
+      </div>
+      <div className="challenge-grid">
+        {challenges.map(([title, text]) => (
+          <article className="content-card challenge-card" key={title}>
+            <ShieldCheck size={23} aria-hidden="true" />
+            <div><h3>{title}</h3><p>{text}</p></div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function ProposalsSection({ onNavigate }) {
+  const proposals = [proposalData.juventude, proposalData.herdeiros];
+  return (
+    <section className="section-card stage-section" id="propor" aria-labelledby="proposal-heading">
+      <SectionHeading
+        label="Etapa 4 · Propor"
+        title="Propostas de lei da juventude"
+        id="proposal-heading"
+        description="Maria, Millena e Geovana elaboraram duas propostas estudantis ligadas à saúde mental e ao meio ambiente."
+      />
+      <p className="legal-notice"><strong>{LEGAL_NOTICE}</strong></p>
+      <div className="proposal-card-grid">
+        {proposals.map((proposal, index) => (
+          <a
+            className={`proposal-card ${index === 0 ? 'proposal-card-youth' : 'proposal-card-planet'}`}
+            href={`?proposta=${proposal.route}`}
+            key={proposal.id}
+            onClick={(event) => {
+              event.preventDefault();
+              onNavigate(proposal.route);
+            }}
+          >
+            <span className="proposal-card-icon" aria-hidden="true">
+              {index === 0 ? <HeartHandshake size={30} /> : <Sprout size={30} />}
+            </span>
+            <span className="step-kicker">Proposta de Projeto de Lei nº {proposal.number}</span>
+            <strong>{proposal.title.replace('Programa ', '')}</strong>
+            <span>{proposal.subtitle}</span>
+            <span className="card-link">Conhecer proposta <ArrowRight size={18} aria-hidden="true" /></span>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function PresentationSection() {
+  return (
+    <section className="section-card stage-section" id="assistir" aria-labelledby="video-heading">
+      <SectionHeading
+        label="Etapa 5 · Assistir"
+        title="Apresentação da trilha"
+        id="video-heading"
+        description="Assista à apresentação em vídeo. Se o arquivo não estiver disponível, use a transcrição abaixo."
+      />
+      <div className="video-frame">
+        <video controls preload="metadata" poster={mariaAceno}>
+          <source src="/video/apresentacao.mp4" type="video/mp4" />
+          Seu navegador não suporta vídeo HTML. Leia a transcrição disponível nesta página.
+        </video>
+      </div>
+      <details className="transcript">
+        <summary>Transcrição da apresentação</summary>
+        <div className="transcript-copy">
+          <p>
+            A apresentação apresenta cidadania como o exercício de direitos e deveres; explica
+            direitos constitucionais, marcos históricos e desafios atuais; e apresenta as propostas
+            estudantis Juventude Viva e Herdeiros do Planeta.
+          </p>
+          <p><strong>Arquivo ausente:</strong> caso o vídeo não apareça ou não seja reproduzido, este material continua disponível por texto nesta página.</p>
+        </div>
+      </details>
+    </section>
+  );
+}
+
+function SupportSection() {
+  const tabs = supportTabs.map((group) => ({
+    id: group.id,
+    label: group.label,
+    content: (
+      <div className="support-grid">
+        {group.cards.map((card) => (
+          <article
+            className={`support-card${card.featured ? ' support-card-featured' : ''}`}
+            key={card.title}
+          >
+            <h3>{card.title}</h3>
+            {card.number && <strong className="support-number">{card.number}</strong>}
+            <p>{card.text}</p>
+            <ExternalLink className="button button-secondary" href={card.link}>
+              {card.linkText} <ExternalLinkIcon />
+            </ExternalLink>
+          </article>
+        ))}
+      </div>
+    ),
+  }));
+  return (
+    <section className="section-card stage-section" id="apoio" aria-labelledby="support-heading">
+      <SectionHeading
+        label="Etapa 6 · Apoio e Oportunidades"
+        title="Onde buscar ajuda e novas chances"
+        id="support-heading"
+        description="Conhecer seus direitos é o primeiro passo. Saiba onde encontrar canais oficiais."
+      />
+      <div className="guide-note">
+        <Character person="maria" pose="talk" alt="Maria" />
+        <p>Você não precisa enfrentar tudo sozinho. Existe apoio, e pedir ajuda também é cidadania.</p>
+      </div>
+      <Tabs label="Categorias de apoio" tabs={tabs} initialTab="saude" />
+      <p className="local-support-note">
+        Para o Conselho Tutelar e o CRAS, procure o serviço da sua cidade; em Araucária, consulte a prefeitura.
+      </p>
+    </section>
+  );
+}
+
+function ExternalLinkIcon() {
+  return <ExternalLink size={17} aria-hidden="true" />;
+}
+
+function ParticipationSection() {
+  return (
+    <section className="section-card stage-section" id="participar" aria-labelledby="participate-heading">
+      <SectionHeading
+        label="Etapa 7 · Participar"
+        title="A cidadania também começa com você"
+        id="participate-heading"
+        description="Transformar ideias em ação passa por espaços próximos da juventude e da comunidade."
+      />
+      <div className="guide-note">
+        <Character person="maria" alt="Maria" />
+        <p>Dá para começar pequeno: um grêmio, um conselho ou uma ação no bairro.</p>
+      </div>
+      <ul className="participation-list">
+        <li><strong>Grêmios estudantis:</strong> debater pautas e representar estudantes.</li>
+        <li><strong>Conselhos e espaços de juventude:</strong> acompanhar políticas públicas.</li>
+        <li>
+          <strong>Câmara Municipal de Araucária:</strong> acompanhar sessões, pautas e canais de
+          participação disponíveis no site oficial. Este espaço é apresentado apenas como
+          possibilidade de participação.{' '}
+          <ExternalLink href="https://www.araucaria.pr.leg.br/">Site oficial <ExternalLinkIcon /></ExternalLink>
+        </li>
+        <li><strong>Iniciativas comunitárias:</strong> participar de ações sociais e ambientais.</li>
+      </ul>
+    </section>
+  );
+}
+
+function SourcesSection() {
+  return (
+    <section className="section-card stage-section" id="fontes" aria-labelledby="sources-heading">
+      <SectionHeading
+        label="Etapa 8 · Fontes"
+        title="Referências do trabalho"
+        id="sources-heading"
+      />
+      <details className="source-details">
+        <summary>Constituição e legislação oficial</summary>
+        <ul className="source-list">
+          {references.map((reference) => (
+            <li key={reference.href}>
+              <ExternalLink href={reference.href}>{reference.title}</ExternalLink>
+            </li>
+          ))}
+        </ul>
+      </details>
+      <details className="source-details">
+        <summary>Justiça ambiental e responsabilidade intergeracional</summary>
+        <div className="transcript-copy">
+          <p><strong>JONAS, Hans. <em>O Princípio Responsabilidade</em>.</strong> A obra é citada apenas na justificativa da Proposta nº 19/2026.</p>
+        </div>
+      </details>
+      <details className="source-details">
+        <summary>Propostas elaboradas pelo grupo</summary>
+        <div className="transcript-copy">
+          <p>Propostas nº 18/2026 e nº 19/2026, elaboradas por Maria, Millena e Geovana em Araucária - PR, outubro de 2026.</p>
+        </div>
+      </details>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="app-footer">
+      <div>
+        <p><strong>Trilha da Cidadania e Juventude</strong></p>
+        <p>Maria, Millena e Geovana · Araucária - PR · outubro de 2026</p>
+        <p>Projeto informativo estático. As propostas não são leis em vigor.</p>
+      </div>
+      <a href="#topo">Voltar ao topo</a>
+    </footer>
+  );
+}
+
+export default function App() {
+  const [proposal, setProposal] = useState(getProposalFromLocation);
+  const [activeSection, setActiveSection] = useState('conhecer');
+  const proposalRoute = useMemo(() => proposal?.route, [proposal]);
+
+  function navigate(route) {
+    const url = new URL(window.location.href);
+    if (route) url.searchParams.set('proposta', route);
+    else url.searchParams.delete('proposta');
+    window.history.pushState({}, '', `${url.pathname}${url.search}${url.hash}`);
+    setProposal(route ? getProposalFromLocation() : null);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  useEffect(() => {
+    function syncRoute() {
+      setProposal(getProposalFromLocation());
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+    window.addEventListener('popstate', syncRoute);
+    return () => window.removeEventListener('popstate', syncRoute);
+  }, []);
+
+  useEffect(() => {
+    document.title = proposal
+      ? `${proposal.title} | Proposta ${proposal.number}`
+      : 'Trilha da Cidadania e Juventude';
+  }, [proposalRoute, proposal]);
+
+  useEffect(() => {
+    if (proposal) return undefined;
+    const sections = navigation
+      .map(([id]) => document.getElementById(id))
+      .filter(Boolean);
+    if (!('IntersectionObserver' in window)) return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((entry) => entry.isIntersecting);
+        if (visible) setActiveSection(visible.target.id);
+      },
+      { rootMargin: '-15% 0px -70% 0px', threshold: 0 },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [proposal]);
+
+  if (proposal) {
+    return <ProposalPage proposal={proposal} onNavigate={navigate} />;
+  }
+
+  return (
+    <div className="site-shell">
+      <Header />
+      <nav className="stage-nav" aria-label="Etapas da trilha">
+        {navigation.map(([id, label], index) => {
+          const Icon = sectionIcons[id];
+          const current = activeSection === id;
+          return (
+            <a href={`#${id}`} key={id} aria-current={current ? 'step' : undefined}>
+              <b>{index + 1}</b>
+              <Icon size={17} aria-hidden="true" />
+              {label}
+            </a>
+          );
+        })}
+      </nav>
+      <main id="conteudo" className="main-content">
+        <Journey onNavigate={navigate} />
+        <RightsSection />
+        <HistorySection />
+        <ChallengeSection />
+        <ProposalsSection onNavigate={navigate} />
+        <PresentationSection />
+        <SupportSection />
+        <ParticipationSection />
+        <SourcesSection />
+      </main>
+      <Footer />
+    </div>
+  );
+}
