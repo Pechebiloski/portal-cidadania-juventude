@@ -45,7 +45,7 @@ export const rights = [
     label: 'Voto e igualdade',
     article: 'Art. 5º e 14',
     title: 'Igualdade e participação',
-    text: 'Todos são iguais perante a lei. O voto é facultativo para quem tem 16 ou 17 anos e obrigatório a partir dos 18.',
+    text: 'Todos são iguais perante a lei. O voto é facultativo aos 16 e 17 anos; obrigatório para pessoas alfabetizadas a partir dos 18, observadas as exceções constitucionais. Para pessoas analfabetas e maiores de 70 anos, o voto é facultativo.',
     everyday:
       'participar também inclui acompanhar representantes e cobrar o poder público.',
   },
@@ -71,7 +71,7 @@ export const history = [
     date: '1932',
     title: 'Voto feminino',
     detail:
-      'O Código Eleitoral reconheceu o direito das mulheres de votar, após anos de organização e mobilização.',
+      'O Código Eleitoral de 1932 reconheceu o direito das mulheres de votar, após anos de organização e mobilização. A primeira eleição nacional com participação feminina ocorreu em 1933.',
   },
   {
     id: '1943',
@@ -85,7 +85,7 @@ export const history = [
     date: '1988',
     title: 'Constituição Cidadã',
     detail:
-      'A Constituição consolidou direitos sociais, voto universal e maior participação popular na vida democrática.',
+      'A Constituição consolidou direitos sociais, assegurou formas de participação popular e estabeleceu regras para o exercício do voto, incluindo casos em que ele é facultativo.',
   },
 ];
 
@@ -105,7 +105,7 @@ export const supportTabs = [
       {
         title: 'CVV',
         number: '188',
-        text: 'Apoio emocional e prevenção do suicídio, gratuito e sigiloso, disponível 24 horas por dia.',
+        text: 'Apoio emocional e prevenção do suicídio, gratuito e sigiloso, disponível 24 horas por dia. Não substitui acompanhamento psicológico ou atendimento clínico.',
         link: 'https://www.cvv.org.br/',
         linkText: 'Site oficial do CVV',
         featured: true,
@@ -113,7 +113,7 @@ export const supportTabs = [
       {
         title: 'CAPS e UBS',
         text: 'Os CAPS fazem parte da rede pública de saúde mental. A UBS pode orientar sobre atendimento e encaminhamento na sua região.',
-        link: 'https://www.gov.br/saude/pt-br/acesso-a-informacao/acoes-e-programas/caps',
+        link: 'https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-mental/saude-mental/',
         linkText: 'Site oficial do Ministério da Saúde',
       },
       {
@@ -137,9 +137,9 @@ export const supportTabs = [
       },
       {
         title: 'ENEM',
-        text: 'Exame usado para avaliar a educação básica e como porta de entrada para processos de acesso ao ensino superior.',
-        link: 'https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem',
-        linkText: 'Site oficial do Enem',
+        text: 'O Enem contribui para o acesso ao ensino superior e, desde 2026, também integra a avaliação da educação básica e pode certificar a conclusão do ensino médio, conforme os critérios vigentes.',
+        link: 'https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enem/enem-integra-avaliacao-da-educacao-basica-entenda-as-novidades/',
+        linkText: 'Informações oficiais do Inep',
       },
       {
         title: 'SISU',
@@ -180,15 +180,17 @@ export const supportTabs = [
       },
       {
         title: 'Conselho Tutelar',
-        text: 'Procure o Conselho Tutelar da sua cidade. Em Araucária, consulte os canais oficiais da Prefeitura.',
+        text: 'O ECA descreve os direitos de crianças e adolescentes. Para contatar o Conselho Tutelar em Araucária, consulte os telefones úteis da Prefeitura.',
         link: 'https://www.planalto.gov.br/ccivil_03/leis/l8069.htm',
         linkText: 'Ler o ECA no Planalto',
+        secondaryLink: 'https://araucaria.atende.net/cidadao/pagina/prefeitura-fones-uteis',
+        secondaryLinkText: 'Contatos da Prefeitura de Araucária',
       },
       {
         title: 'CRAS',
-        text: 'Procure o CRAS da sua cidade. Em Araucária, consulte os canais oficiais da Prefeitura para orientação e localização.',
-        link: 'https://www.gov.br/mds/pt-br',
-        linkText: 'Ministério do Desenvolvimento e Assistência Social',
+        text: 'Para orientação, consulte os canais gerais da Prefeitura de Araucária. Este contato é institucional e não informa o endereço de uma unidade CRAS.',
+        link: 'https://araucaria.atende.net/cidadao/pagina/prefeitura-fones-uteis',
+        linkText: 'Prefeitura de Araucária — contato institucional',
       },
     ],
   },
@@ -196,42 +198,77 @@ export const supportTabs = [
 
 export const references = [
   {
+    category: 'Direitos e legislação brasileira',
     title: 'Constituição da República Federativa do Brasil de 1988',
     href: constitutionUrl,
   },
   {
+    category: 'Marcos históricos',
     title: 'Lei Áurea - Lei nº 3.353/1888',
     href: 'https://www.planalto.gov.br/ccivil_03/leis/lim/lim3353.htm',
   },
   {
+    category: 'Marcos históricos',
     title: 'Código Eleitoral de 1932 - Decreto nº 21.076',
     href: 'https://www.planalto.gov.br/ccivil_03/decreto/1930-1949/d21076.htm',
   },
   {
-    title: 'Consolidação das Leis do Trabalho',
-    href: 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm',
+    category: 'Marcos históricos',
+    title: 'Consolidação das Leis do Trabalho — Decreto-Lei nº 5.452/1943 (texto compilado)',
+    href: 'https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm',
   },
   {
+    category: 'Direitos e legislação brasileira',
     title: 'Estatuto da Criança e do Adolescente',
     href: 'https://www.planalto.gov.br/ccivil_03/leis/l8069.htm',
   },
   {
+    category: 'Direitos e legislação brasileira',
     title: 'Estatuto da Juventude',
     href: 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12852.htm',
   },
   {
+    category: 'Saúde e educação pública',
+    title: 'Lei nº 14.819/2024 — Política Nacional de Atenção Psicossocial nas Comunidades Escolares',
+    href: 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14819.htm',
+  },
+  {
+    category: 'Saúde e educação pública',
+    title: 'Lei nº 13.935/2019 — serviços de psicologia e serviço social nas redes públicas de educação básica',
+    href: 'https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13935.htm',
+  },
+  {
+    category: 'Educação ambiental',
+    title: 'Lei nº 9.795/1999 — Política Nacional de Educação Ambiental',
+    href: 'https://www.planalto.gov.br/ccivil_03/leis/l9795.htm',
+  },
+  {
+    category: 'Educação ambiental',
+    title: 'Lei Estadual do Paraná nº 17.505/2013 — Política Estadual de Educação Ambiental',
+    href: 'https://www.legislacao.pr.gov.br/legislacao/listarAtosAno.do?action=exibir&anoSelecionado=2013&anoSpan=2022&codAto=85172&indice=9&isPaginado=true&mesSelecionado=0&totalRegistros=453',
+  },
+  {
+    category: 'Educação ambiental',
+    title: 'Lei Municipal de Araucária nº 3.662/2021 — Política Municipal de Educação Ambiental',
+    href: 'https://sapl.araucaria.pr.leg.br/norma/1067',
+  },
+  {
+    category: 'Serviços e iniciativas',
     title: 'CVV - atendimento 188, apoio gratuito e atendimento 24 horas.',
     href: 'https://www.cvv.org.br/',
   },
   {
+    category: 'Serviços e iniciativas',
     title: 'MEC - página oficial do Pé-de-Meia.',
     href: 'https://www.gov.br/mec/pt-br/pe-de-meia',
   },
   {
+    category: 'Serviços e iniciativas',
     title: 'Sistema FIEP - Programa de Gratuidade do SENAI.',
     href: 'https://www.sistemafiep.org.br/gratuidade/cursostecnicos/',
   },
   {
+    category: 'Serviços e iniciativas',
     title: 'Câmara Municipal de Araucária - site oficial.',
     href: 'https://www.araucaria.pr.leg.br/',
   },
@@ -487,11 +524,15 @@ export const journeyStops = [
     sticker: 'milena',
     read:
       'A Constituição apresenta direitos e também caminhos de participação na vida pública.',
-    question: 'Aos 16 e 17 anos, o voto é:',
-    options: ['Obrigatório', 'Facultativo', 'Proibido'],
+    question: 'Qual afirmação descreve corretamente as regras constitucionais do voto?',
+    options: [
+      'O voto é obrigatório para todas as pessoas a partir dos 16 anos.',
+      'Aos 16 e 17 anos é facultativo; para alfabetizados de 18 a 70 anos é obrigatório, com exceções constitucionais.',
+      'O voto é facultativo para todas as pessoas.',
+    ],
     correct: 1,
     explanation:
-      'A Constituição prevê voto facultativo aos 16 e 17 anos e obrigatório a partir dos 18.',
+      'A Constituição torna o voto facultativo aos 16 e 17 anos, para pessoas analfabetas e para quem tem mais de 70 anos. Para pessoas alfabetizadas entre 18 e 70 anos, o voto é obrigatório.',
     source: 'Constituição Federal, art. 14',
     sourceHref: constitutionUrl,
   },

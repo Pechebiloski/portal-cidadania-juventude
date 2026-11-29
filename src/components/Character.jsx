@@ -38,7 +38,7 @@ export default function Character({
 }) {
   const character = characterPoses[person] ?? characterPoses.maria;
   const src = character[pose] ?? character.hero;
-  const accessibleName = alt || person;
+  const accessibleName = alt ?? person;
   const [failedSources, setFailedSources] = useState(() => new Set());
 
   if (failedSources.has(src)) {

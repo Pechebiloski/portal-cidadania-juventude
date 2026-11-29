@@ -111,7 +111,7 @@ export default function ProposalPage({ proposal, onNavigate }) {
         <a href="#texto-legal">Resumo e texto legal</a>
       </nav>
 
-      <header className="proposal-hero">
+      <header className="proposal-hero" id="topo">
         <div className="proposal-hero-copy">
           <span className="proposal-number">Proposta de Projeto de Lei nº {proposal.number}</span>
           <h1>{proposal.title}</h1>

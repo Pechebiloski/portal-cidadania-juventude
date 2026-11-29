@@ -1,5 +1,13 @@
 # Histórico de alterações
 
+## Revisão acadêmica e referências — 29/11/2026
+
+- Corrigidas as explicações das regras de voto e contextualizados os marcos eleitorais de 1932, 1933 e 1988.
+- Organizadas as referências por categoria e adicionadas as leis federais, estadual do Paraná e municipal de Araucária relacionadas à saúde escolar e à educação ambiental.
+- Atualizado o link de CAPS/UBS, acrescentados os contatos municipais do Conselho Tutelar e do CRAS com indicação de que o canal é institucional, e esclarecido que o CVV não substitui atendimento clínico.
+- Atualizada a descrição do Enem conforme as funções divulgadas pelo Inep para 2026.
+- Preservados os textos originais das propostas estudantis e o aviso de que não têm vigência legal.
+
 ## Refinamento React/Vite — 29/11/2026
 
 - O ponto de entrada React está em `src/main.jsx`, com a aplicação em `src/App.jsx`.
@@ -79,3 +87,12 @@
 - Adicionados CAPS/UBS, ENEM, SISU, PROUNI, FIES, CRAS e SAMU 192.
 - O SAMU 192 é apresentado apenas para emergências médicas.
 - Os cards remetem às páginas oficiais vigentes, sem publicar valores ou regras que possam mudar.
+
+## Etapa 3 — Refinamento visual e experiência — 29/11/2026
+
+- A abertura e a navegação dão acesso direto à jornada gamificada; o indicador acompanha a seção atual e evita esconder destinos sob a barra fixa.
+- Refinada a leitura das oito paradas em celular, o estado da parada atual e a semântica acessível do progresso.
+- Reaproveitadas as expressões existentes das personagens no feedback de respostas corretas e incorretas, sem adicionar arquivos de imagem.
+- `Character` preserva `alt=""` para ilustrações decorativas; o retorno ao topo das propostas agora aponta para um destino existente.
+- Preservados quiz, abas, mapas, armazenamento local, reinicialização e textos das propostas.
+- Registrada para etapa posterior a otimização responsiva de algumas artes de alta resolução; os arquivos originais foram preservados.

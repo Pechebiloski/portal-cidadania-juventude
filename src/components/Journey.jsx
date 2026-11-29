@@ -147,11 +147,12 @@ export default function Journey({ onNavigate }) {
             const earned = completed.includes(stop.id);
             return (
               <button
-                className={`journey-stop${earned ? ' is-complete' : ''}`}
+                className={`journey-stop${earned ? ' is-complete' : ''}${activeStop?.id === stop.id ? ' is-current' : ''}`}
                 key={stop.id}
                 type="button"
                 onClick={(event) => openStop(stop, event.currentTarget)}
                 aria-describedby={`stop-state-${stop.id}`}
+                aria-current={activeStop?.id === stop.id ? 'step' : undefined}
               >
                 <span className="stop-icon" aria-hidden="true">
                     <AppIcon icon={earned ? Check : Icon} size="large" />
@@ -171,8 +172,15 @@ export default function Journey({ onNavigate }) {
       </div>
 
       <div className="journey-progress" aria-live="polite">
-        <span>{completed.length} de {journeyStops.length} paradas</span>
-        <div className="progress-segments" aria-hidden="true">
+        <span id="journey-progress-label">{completed.length} de {journeyStops.length} paradas</span>
+        <div
+          className="progress-segments"
+          role="progressbar"
+          aria-labelledby="journey-progress-label"
+          aria-valuemin={0}
+          aria-valuemax={journeyStops.length}
+          aria-valuenow={completed.length}
+        >
           {journeyStops.map((stop) => (
             <span className={completed.includes(stop.id) ? 'filled' : ''} key={stop.id} />
           ))}
@@ -243,6 +251,14 @@ export default function Journey({ onNavigate }) {
                         className={`quiz-feedback${feedback.correct ? ' correct' : feedback.correct === false ? ' incorrect' : ''}`}
                         role="status"
                       >
+                        {feedback.correct !== undefined && (
+                          <Character
+                            className="feedback-character"
+                            person={activeStop.sticker}
+                            pose={feedback.correct ? 'wow' : 'talk'}
+                            alt=""
+                          />
+                        )}
                         <div className="quiz-feedback-heading">
                           <AppIcon
                             icon={

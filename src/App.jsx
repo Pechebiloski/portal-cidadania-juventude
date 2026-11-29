@@ -82,7 +82,7 @@ function Header() {
               política e transformar ideias em propostas responsáveis.
             </p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#conhecer">
+              <a className="button button-primary" href="#trilha">
                 Começar a trilha <AppIcon icon={ArrowDown} size="small" />
               </a>
               <a className="text-link" href="#propor">Ir para as propostas</a>
@@ -292,6 +292,11 @@ function SupportSection() {
             <ExternalLink className="button button-secondary" href={card.link}>
               {card.linkText} <AppIcon icon={ExternalLinkGlyph} size="small" />
             </ExternalLink>
+            {card.secondaryLink && (
+              <ExternalLink className="button button-secondary" href={card.secondaryLink}>
+                {card.secondaryLinkText} <AppIcon icon={ExternalLinkGlyph} size="small" />
+              </ExternalLink>
+            )}
           </article>
         ))}
       </div>
@@ -355,16 +360,19 @@ function SourcesSection() {
         title="Referências do trabalho"
         id="sources-heading"
       />
-      <details className="source-details">
-        <summary>Constituição e legislação oficial</summary>
-        <ul className="source-list">
-          {references.map((reference) => (
-            <li key={reference.href}>
-              <ExternalLink href={reference.href}>{reference.title}</ExternalLink>
-            </li>
-          ))}
-        </ul>
-      </details>
+      <p className="notice-note">As referências abaixo descrevem legislação e iniciativas existentes. As Propostas nº 18/2026 e nº 19/2026 são trabalhos estudantis e não têm vigência legal.</p>
+      {[...new Set(references.map((reference) => reference.category))].map((category) => (
+        <details className="source-details" key={category}>
+          <summary>{category}</summary>
+          <ul className="source-list">
+            {references.filter((reference) => reference.category === category).map((reference) => (
+              <li key={reference.href}>
+                <ExternalLink href={reference.href}>{reference.title}</ExternalLink>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))}
       <details className="source-details">
         <summary>Justiça ambiental e responsabilidade intergeracional</summary>
         <div className="transcript-copy">
@@ -396,7 +404,7 @@ function Footer() {
 
 export default function App() {
   const [proposal, setProposal] = useState(getProposalFromLocation);
-  const [activeSection, setActiveSection] = useState('conhecer');
+  const [activeSection, setActiveSection] = useState('trilha');
 
   function navigate(route) {
     const url = new URL(window.location.href);
@@ -424,8 +432,8 @@ export default function App() {
 
   useEffect(() => {
     if (proposal) return undefined;
-    const sections = navigation
-      .map(([id]) => document.getElementById(id))
+    const sections = ['trilha', ...navigation.map(([id]) => id)]
+      .map((id) => document.getElementById(id))
       .filter(Boolean);
     if (!('IntersectionObserver' in window)) return undefined;
     const observer = new IntersectionObserver(
@@ -446,7 +454,15 @@ export default function App() {
   return (
     <div className="site-shell">
       <Header />
-      <nav className="stage-nav" aria-label="Etapas da trilha">
+      <nav className="stage-nav" aria-label="Jornada e etapas do portal">
+        <a
+          className="stage-nav-journey"
+          href="#trilha"
+          aria-current={activeSection === 'trilha' ? 'step' : undefined}
+        >
+          <AppIcon icon={Play} size="small" />
+          Jornada gamificada
+        </a>
         {navigation.map(([id, label], index) => {
           const Icon = sectionIcons[id];
           const current = activeSection === id;

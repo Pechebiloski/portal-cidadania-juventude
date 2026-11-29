@@ -1855,3 +1855,123 @@ input:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Refinamento da trilha, da navegaÃ§Ã£o e dos estados interativos. */
+.stage-nav {
+  position: sticky;
+  z-index: 15;
+  top: 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  box-shadow: 0 0.25rem 0.8rem rgb(58 45 45 / 9%);
+  backdrop-filter: blur(0.6rem);
+}
+
+.stage-nav-journey {
+  background: var(--purple-tint);
+}
+
+.stage-nav a[aria-current="step"] b {
+  background: #fff;
+  color: var(--purple);
+}
+
+.journey-section,
+.stage-section,
+.proposal-page [id="topo"] {
+  scroll-margin-top: 6rem;
+}
+
+.journey-stop.is-current {
+  border-color: var(--purple);
+  background: var(--purple-tint);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--purple) 18%, transparent);
+}
+
+.journey-stop.is-current .stop-state {
+  color: var(--purple);
+}
+
+.journey-progress .button {
+  min-height: 2.75rem;
+}
+
+.quiz-feedback {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+}
+
+.quiz-feedback:not(.correct):not(.incorrect) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.quiz-feedback-heading,
+.quiz-feedback > span,
+.quiz-feedback > p {
+  grid-column: 2;
+}
+
+.quiz-feedback:not(.correct):not(.incorrect) > span {
+  grid-column: 1;
+}
+
+.feedback-character {
+  width: 4rem;
+  height: 4rem;
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  object-fit: contain;
+}
+
+.proposal-page #topo {
+  scroll-margin-top: 6rem;
+}
+
+@media (max-width: 599px) {
+  .stage-nav {
+    width: calc(100% - 0.5rem);
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+  }
+
+  .stage-nav a {
+    flex: 0 0 auto;
+  }
+
+  .journey-layout {
+    gap: 0.85rem;
+  }
+
+  .journey-stops {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .journey-stop {
+    min-height: 4.75rem;
+    grid-template-columns: 3.3rem minmax(0, 1fr);
+    padding: 0.55rem;
+  }
+
+  .dialog-character {
+    display: flex;
+    justify-content: center;
+  }
+
+  .dialog-character .character-image {
+    width: auto;
+    height: 6.5rem;
+  }
+
+  .quiz-feedback {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1600px) {
+  :root {
+    font-size: 118.75%;
+  }
+}
