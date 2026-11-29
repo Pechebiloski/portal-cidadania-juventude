@@ -48,11 +48,12 @@ export default function Character({
   alt,
   className = '',
   priority = false,
+  compactOnMobile = true,
   sizes = '(max-width: 999px) 28vw, (max-width: 1600px) 13vw, 10vw',
 }) {
   const character = characterPoses[person] ?? characterPoses.maria;
   const currentImage = character[pose] ?? character.hero;
-  const compactImage = pose === 'hero' ? character.compactHero : undefined;
+  const compactImage = compactOnMobile && pose === 'hero' ? character.compactHero : undefined;
   const src = currentImage.src;
   const compactSrc = compactImage?.src;
   const accessibleName = alt ?? person;

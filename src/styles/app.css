@@ -2966,3 +2966,145 @@ input:focus-visible {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+.album-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  margin: 0 0 1rem;
+  padding: 0.7rem 0.85rem;
+  border-left: 0.3rem solid var(--purple);
+  background: #fff;
+  color: var(--ink);
+}
+
+.album-summary strong {
+  font-family: "Quicksand", "Inter", Arial, sans-serif;
+  font-size: 1.05rem;
+}
+
+.album-summary.is-complete {
+  border-left-color: var(--green);
+  background: var(--green-tint);
+}
+
+.album-characters {
+  display: grid;
+  gap: 1rem;
+}
+
+.album-character {
+  min-width: 0;
+  padding: 0.75rem 0.6rem 0.3rem;
+  border-top: 1px dashed rgb(122 90 58 / 55%);
+}
+
+.album-character-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.album-character-heading h4 {
+  font-family: "Quicksand", "Inter", Arial, sans-serif;
+  font-size: 1.05rem;
+}
+
+.album-character-heading > span {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.album-character .album-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.album-character .album-slot {
+  position: relative;
+  min-height: 7rem;
+  grid-template-rows: minmax(0, 1fr) auto;
+  overflow: visible;
+  padding: 0.45rem 0.25rem 0.4rem;
+  border: 1px dashed rgb(122 90 58 / 55%);
+  border-radius: 0.25rem 0.8rem 0.25rem 0.8rem;
+  background: rgb(255 255 255 / 55%);
+}
+
+.album-character .album-slot.earned {
+  border: 2px solid var(--green);
+  background: var(--green-tint);
+}
+
+.album-character .album-slot.is-newly-earned {
+  outline: 3px solid var(--purple);
+  outline-offset: 2px;
+}
+
+.album-character .album-slot .character-image,
+.album-character .album-slot .character-fallback,
+.album-character .album-slot .character-picture {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 4.7rem;
+  object-fit: contain;
+}
+
+.album-character .sticker-silhouette {
+  width: 2.8rem;
+  height: 2.8rem;
+  align-self: center;
+}
+
+.album-legacy-note {
+  margin-top: 0.85rem;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+.album-bonus {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed currentColor;
+}
+
+.album-complete-note {
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--green-tint);
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.sticker-dialog {
+  max-height: min(90dvh, 42rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 599px) {
+  .album-character .album-slot {
+    min-height: 6.25rem;
+    padding-inline: 0.15rem;
+  }
+
+  .album-character .album-slot .character-image,
+  .album-character .album-slot .character-fallback,
+  .album-character .album-slot .character-picture {
+    height: 4.2rem;
+  }
+
+  .album-character .album-caption {
+    font-size: 0.72rem;
+  }
+}

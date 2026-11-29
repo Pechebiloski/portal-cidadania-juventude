@@ -116,3 +116,14 @@
 - Os dez arquivos ativos somam 8.014.526 bytes originais. A menor variante AVIF de cada arte e o pôster WebP somam 223.670 bytes (redução potencial de 7.790.856 bytes; 97,21% nessa comparação por arquivo). O payload varia conforme viewport e imagens visíveis.
 - Comparação visual lado a lado não mostrou perda perceptível de transparência, contornos, nitidez, cor ou proporção.
 - npm run build concluído; testes no navegador em 375, 390, 430, 768, 1366 e 1920 px não encontraram imagens quebradas nem rolagem horizontal. Abas, pergunta/feedback, progresso e abertura de figurinha no álbum verificados. git diff --check verificado.
+
+## Sistema de figurinhas — coleção equilibrada por personagem — 29/11/2026
+
+- O álbum passa a ter nove figurinhas distintas e balanceadas: três para Maria, três para Millena e três para Geovana. As oito paradas da jornada foram mantidas; oito perguntas existentes recebem recompensas fixas e intercaladas, e uma pergunta bônus distinta sobre o Art. 225 libera a nona figurinha após a conclusão da jornada.
+- Ordem intercalada: perguntas das paradas Assistir, Conhecer e Compreender recompensam Maria 1, Millena 1 e Geovana 1; Questionar, Propor e Apoio recompensam Maria 2, Millena 2 e Geovana 2; Participar e Fontes recompensam Maria 3 e Millena 3; a pergunta bônus recompensa Geovana 3.
+- Cada resposta correta concede somente o ID estável da recompensa associada à pergunta. Respostas incorretas continuam permitindo nova tentativa; repetir uma pergunta não duplica a figurinha. O feedback mostra a arte recebida e o álbum destaca a conquista.
+- O álbum agora agrupa espaços conquistados e bloqueados por personagem, sem revelar a arte bloqueada, com contadores individuais, total, restantes e estado de coleção completa; as figurinhas conquistadas abrem ampliação.
+- Reaproveitadas nove artes distintas já derivadas no manifesto AVIF/WebP existente; Character usa a mesma pose no celular e no desktop dentro do álbum e feedback. Não foram criadas conversões ou arquivos de imagem novos.
+- O armazenamento foi atualizado para esquema v2 de modo idempotente. A migração preserva paradas concluídas, associa artes antigas somente quando a correspondência é segura, mantém recompensas antigas como registros e salva cópia integral do valor v1. Reiniciar agora pede confirmação explícita.
+- Na migração do álbum antigo, sete registros podem ser comparados às poses salvas; associações de imagens iguais são deduplicadas na coleção nova, mas cada conquista histórica é preservada. O antigo “hero” de Maria, que variava entre celular e desktop, permanece como registro legado sem associação presumida.
+- Criado DESIGN_SYSTEM.md com organização visual, estados, contadores, interação, responsividade e migração. A quantidade final é nove perguntas/recompensas: oito existentes mais a pergunta bônus do álbum.

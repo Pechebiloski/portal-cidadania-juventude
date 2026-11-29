@@ -504,6 +504,7 @@ export const mapData = {
 export const journeyStops = [
   {
     id: 'assistir',
+    rewardId: 'maria-hero',
     title: 'Assistir',
     icon: 'play',
     sticker: 'maria',
@@ -519,6 +520,7 @@ export const journeyStops = [
   },
   {
     id: 'conhecer',
+    rewardId: 'milena-hero',
     title: 'Conhecer',
     icon: 'book',
     sticker: 'milena',
@@ -538,6 +540,7 @@ export const journeyStops = [
   },
   {
     id: 'compreender',
+    rewardId: 'geovana-hero',
     title: 'Compreender',
     icon: 'calendar',
     sticker: 'geovana',
@@ -553,6 +556,7 @@ export const journeyStops = [
   },
   {
     id: 'questionar',
+    rewardId: 'maria-talk',
     title: 'Questionar',
     icon: 'help',
     sticker: 'geovana',
@@ -568,6 +572,7 @@ export const journeyStops = [
   },
   {
     id: 'propor',
+    rewardId: 'milena-talk',
     title: 'Propor',
     icon: 'scale',
     sticker: 'maria',
@@ -583,6 +588,7 @@ export const journeyStops = [
   },
   {
     id: 'apoio',
+    rewardId: 'geovana-talk',
     title: 'Apoio',
     icon: 'heart',
     sticker: 'maria',
@@ -598,6 +604,7 @@ export const journeyStops = [
   },
   {
     id: 'participar',
+    rewardId: 'maria-wow',
     title: 'Participar',
     icon: 'users',
     sticker: 'maria',
@@ -613,6 +620,7 @@ export const journeyStops = [
   },
   {
     id: 'fontes',
+    rewardId: 'milena-wow',
     title: 'Fontes',
     icon: 'book',
     sticker: 'milena',
@@ -627,3 +635,34 @@ export const journeyStops = [
     sourceHref: constitutionUrl,
   },
 ];
+
+export const collectionStickers = [
+  { id: 'maria-hero', person: 'maria', pose: 'hero', number: 1 },
+  { id: 'milena-hero', person: 'milena', pose: 'hero', number: 1 },
+  { id: 'geovana-hero', person: 'geovana', pose: 'hero', number: 1 },
+  { id: 'maria-talk', person: 'maria', pose: 'talk', number: 2 },
+  { id: 'milena-talk', person: 'milena', pose: 'talk', number: 2 },
+  { id: 'geovana-talk', person: 'geovana', pose: 'talk', number: 2 },
+  { id: 'maria-wow', person: 'maria', pose: 'wow', number: 3 },
+  { id: 'milena-wow', person: 'milena', pose: 'wow', number: 3 },
+  { id: 'geovana-wow', person: 'geovana', pose: 'wow', number: 3 },
+];
+
+export const collectionBonusQuestion = {
+  id: 'album-meio-ambiente-futuro',
+  title: 'Pergunta bônus do álbum',
+  read:
+    'O portal relaciona o direito ao meio ambiente equilibrado à qualidade de vida das gerações presentes e futuras.',
+  question: 'Segundo o Art. 225 da Constituição, a que a proteção do meio ambiente equilibrado está ligada?',
+  options: [
+    'À qualidade de vida das gerações presentes e futuras.',
+    'Somente à conservação de áreas distantes das cidades.',
+    'A uma responsabilidade exclusiva das escolas.',
+  ],
+  correct: 0,
+  explanation:
+    'O Art. 225 reconhece o direito ao meio ambiente ecologicamente equilibrado como essencial à sadia qualidade de vida e atribui a todos o dever de defendê-lo e preservá-lo para as gerações presentes e futuras.',
+  source: 'Constituição Federal, art. 225',
+  sourceHref: constitutionUrl,
+  rewardId: 'geovana-wow',
+};
