@@ -127,3 +127,12 @@
 - O armazenamento foi atualizado para esquema v2 de modo idempotente. A migração preserva paradas concluídas, associa artes antigas somente quando a correspondência é segura, mantém recompensas antigas como registros e salva cópia integral do valor v1. Reiniciar agora pede confirmação explícita.
 - Na migração do álbum antigo, sete registros podem ser comparados às poses salvas; associações de imagens iguais são deduplicadas na coleção nova, mas cada conquista histórica é preservada. O antigo “hero” de Maria, que variava entre celular e desktop, permanece como registro legado sem associação presumida.
 - Criado DESIGN_SYSTEM.md com organização visual, estados, contadores, interação, responsividade e migração. A quantidade final é nove perguntas/recompensas: oito existentes mais a pergunta bônus do álbum.
+
+## Redesign editorial das propostas e da linha do tempo — 01/12/2026
+
+- Reorganizadas as duas propostas em quatro etapas navegáveis, com controles anterior/próxima, posição atual, navegação direta e área de leitura; textos dos artigos e justificativas foram preservados.
+- Criadas capas distintas com as imagens originais de juventude e plantio e variantes responsivas AVIF/WebP, mantendo fallback JPG e prioridade de carregamento.
+- Incluída aba de referências contextuais por tema, com aviso explícito de que as fontes relacionadas não tornam as propostas estudantis leis vigentes.
+- Substituída a lista histórica por mural cronológico responsivo e visualização ampliada em diálogo acessível. Foram associadas imagens a 1932, 1943 e 1988; a autoria original não veio nos arquivos e isso está indicado na interface. Imagens sem correspondência segura não foram associadas a eventos.
+- Atualizado o script reproduzível de otimização para ler os assets nas pastas atuais e gerar 51 variantes derivadas, sem modificar os originais.
+- Build de produção concluído. Permanecem pendentes os créditos e a proveniência fotográfica original das três imagens usadas.

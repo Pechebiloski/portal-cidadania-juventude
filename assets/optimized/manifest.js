@@ -37,6 +37,18 @@ import optimizedImage35 from './geovana-wow-520.webp';
 import optimizedImage36 from './geovana-wow-780.avif';
 import optimizedImage37 from './geovana-wow-780.webp';
 import optimizedImage38 from './maria-aceno.webp';
+import optimizedImage39 from './fundo-juventude-viva-640.avif';
+import optimizedImage40 from './fundo-juventude-viva-640.webp';
+import optimizedImage41 from './fundo-juventude-viva-1280.avif';
+import optimizedImage42 from './fundo-juventude-viva-1280.webp';
+import optimizedImage43 from './fundo-juventude-viva-1920.avif';
+import optimizedImage44 from './fundo-juventude-viva-1920.webp';
+import optimizedImage45 from './fundo-herdeiros-da-terra-640.avif';
+import optimizedImage46 from './fundo-herdeiros-da-terra-640.webp';
+import optimizedImage47 from './fundo-herdeiros-da-terra-1280.avif';
+import optimizedImage48 from './fundo-herdeiros-da-terra-1280.webp';
+import optimizedImage49 from './fundo-herdeiros-da-terra-1920.avif';
+import optimizedImage50 from './fundo-herdeiros-da-terra-1920.webp';
 
 export const optimizedImages = {
   'mariastckersalt.png': { avif: [{ src: optimizedImage0, width: 260 }, { src: optimizedImage2, width: 520 }, { src: optimizedImage4, width: 780 }], webp: [{ src: optimizedImage1, width: 260 }, { src: optimizedImage3, width: 520 }, { src: optimizedImage5, width: 780 }] },
@@ -48,6 +60,8 @@ export const optimizedImages = {
   'geovana-smile-nobg.png': { avif: [{ src: optimizedImage28, width: 260 }], webp: [{ src: optimizedImage29, width: 260 }] },
   'geovana-talk.png': { avif: [{ src: optimizedImage30, width: 260 }], webp: [{ src: optimizedImage31, width: 260 }] },
   'geovana-wow.png': { avif: [{ src: optimizedImage32, width: 260 }, { src: optimizedImage34, width: 520 }, { src: optimizedImage36, width: 780 }], webp: [{ src: optimizedImage33, width: 260 }, { src: optimizedImage35, width: 520 }, { src: optimizedImage37, width: 780 }] },
+  'fundos/fundo-juventude-viva.jpg': { avif: [{ src: optimizedImage39, width: 640 }, { src: optimizedImage41, width: 1280 }, { src: optimizedImage43, width: 1920 }], webp: [{ src: optimizedImage40, width: 640 }, { src: optimizedImage42, width: 1280 }, { src: optimizedImage44, width: 1920 }] },
+  'fundos/fundo-herdeiros-da-terra.jpg': { avif: [{ src: optimizedImage45, width: 640 }, { src: optimizedImage47, width: 1280 }, { src: optimizedImage49, width: 1920 }], webp: [{ src: optimizedImage46, width: 640 }, { src: optimizedImage48, width: 1280 }, { src: optimizedImage50, width: 1920 }] },
 };
 
 export const optimizedPoster = optimizedImage38;

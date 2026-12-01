@@ -65,6 +65,8 @@ export const history = [
     title: 'Fim da escravidão',
     detail:
       'A Lei Áurea, promulgada em 13 de maio de 1888, encerrou o regime escravocrata formal no Brasil. A liberdade não veio acompanhada de políticas suficientes de inclusão, educação e trabalho digno.',
+    source: 'Lei nº 3.353, de 13 de maio de 1888 — Planalto',
+    sourceHref: 'https://www.planalto.gov.br/ccivil_03/leis/lim/lim3353.htm',
   },
   {
     id: '1932',
@@ -72,6 +74,11 @@ export const history = [
     title: 'Voto feminino',
     detail:
       'O Código Eleitoral de 1932 reconheceu o direito das mulheres de votar, após anos de organização e mobilização. A primeira eleição nacional com participação feminina ocorreu em 1933.',
+    source: 'Tribunal Superior Eleitoral — Justiça Eleitoral e voto feminino',
+    sourceHref: 'https://www.tse.jus.br/comunicacao/noticias/2024/Fevereiro/justica-eleitoral-completa-92-anos-primeiro-codigo-eleitoral-garantiu-o-direito-ao-voto-as-mulheres',
+    image: 'primeirovotofeminino.jpg',
+    imageAlt: 'Mulheres reunidas ao redor de uma urna eleitoral em uma fotografia histórica em preto e branco.',
+    imageCaption: 'Mulheres durante uma votação. A data e a autoria desta fotografia não constam no arquivo fornecido.',
   },
   {
     id: '1943',
@@ -79,6 +86,11 @@ export const history = [
     title: 'Direitos trabalhistas · CLT',
     detail:
       'A Consolidação das Leis do Trabalho reuniu regras de proteção a quem trabalha, como carteira assinada, jornada, férias e descanso.',
+    source: 'Arquivo Nacional — Estado Novo (1937–1945)',
+    sourceHref: 'https://exposicoesvirtuais.an.gov.br/index.php/galerias/10-exposicoes/138-estado-novo-1937-1945.html',
+    image: 'getulio-vargas-clt.jpg',
+    imageAlt: 'Getúlio Vargas inclinado sobre uma mesa e assinando um documento, em registro em preto e branco.',
+    imageCaption: 'Registro associado à CLT no acervo fornecido. A autoria e a legenda original não constam no arquivo.',
   },
   {
     id: '1988',
@@ -86,6 +98,11 @@ export const history = [
     title: 'Constituição Cidadã',
     detail:
       'A Constituição consolidou direitos sociais, assegurou formas de participação popular e estabeleceu regras para o exercício do voto, incluindo casos em que ele é facultativo.',
+    source: 'Câmara dos Deputados — História e Arquivo',
+    sourceHref: 'https://www.camara.leg.br/historia-e-arquivo/',
+    image: 'assinatura-constituiição1988.jpg',
+    imageAlt: 'Sessão formal no plenário, com pessoas reunidas em torno de uma mesa e a bandeira brasileira ao fundo.',
+    imageCaption: 'Registro de 1988 fornecido ao projeto. O crédito fotográfico original não consta no arquivo.',
   },
 ];
 

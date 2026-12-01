@@ -1,13 +1,13 @@
 import { useState } from 'react';
-import mariaSticker from '../../assets/mariastckersalt.png';
-import mariaTalk from '../../assets/maria-talk.png';
-import mariaWow from '../../assets/mariawuw.png';
-import milenaHappy from '../../assets/milenahappystcker.png';
-import milenaTalk from '../../assets/milena-vogal.png';
-import milenaWow from '../../assets/milenawow.png';
-import geovanaHappy from '../../assets/geovana-smile-nobg.png';
-import geovanaTalk from '../../assets/geovana-talk.png';
-import geovanaWow from '../../assets/geovana-wow.png';
+import mariaSticker from '../../assets/movimento/maria/mariastckersalt.png';
+import mariaTalk from '../../assets/movimento/maria/maria-talk.png';
+import mariaWow from '../../assets/quizz/mariawuw.png';
+import milenaHappy from '../../assets/quizz/milenahappystcker.png';
+import milenaTalk from '../../assets/movimento/milena/milena-vogal.png';
+import milenaWow from '../../assets/movimento/milena/milenawow.png';
+import geovanaHappy from '../../assets/movimento/geovana/geovana-smile-nobg.png';
+import geovanaTalk from '../../assets/movimento/geovana/geovana-talk.png';
+import geovanaWow from '../../assets/quizz/geovana-wow.png';
 import { optimizedImages } from '../../assets/optimized/manifest.js';
 
 function imageAsset(src, name) {

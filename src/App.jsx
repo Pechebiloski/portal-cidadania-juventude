@@ -16,8 +16,10 @@ import {
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { optimizedPoster } from '../assets/optimized/manifest.js';
+import presentationVideo from '../assets/video/lv_0_20261130185432.mp4';
 import AppIcon from './components/AppIcon.jsx';
 import Character from './components/Character.jsx';
+import HistoryTimeline from './components/HistoryTimeline.jsx';
 import Journey from './components/Journey.jsx';
 import MapExplorer from './components/MapExplorer.jsx';
 import ProposalPage from './components/ProposalPage.jsx';
@@ -211,19 +213,7 @@ function HistorySection() {
         <Character person="geovana" pose="talk" alt="Geovana" />
         <p>Nenhum direito caiu do céu. Cada marco foi conquistado por pessoas organizadas.</p>
       </div>
-      <ol className="history-list">
-        {history.map((item) => (
-          <li key={item.id}>
-            <details>
-              <summary>
-                <span className="date-badge">{item.date}</span>
-                <strong>{item.title}</strong>
-              </summary>
-              <p>{item.detail}</p>
-            </details>
-          </li>
-        ))}
-      </ol>
+      <HistoryTimeline items={history} />
     </section>
   );
 }
@@ -305,7 +295,7 @@ function PresentationSection() {
       />
       <div className="video-frame">
         <video controls preload="metadata" poster={optimizedPoster}>
-          <source src="/video/apresentacao.mp4" type="video/mp4" />
+          <source src={presentationVideo} type="video/mp4" />
           Seu navegador não suporta vídeo HTML. Leia a transcrição disponível nesta página.
         </video>
       </div>

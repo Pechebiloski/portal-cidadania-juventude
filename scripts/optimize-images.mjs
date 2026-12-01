@@ -9,16 +9,18 @@ const outputRoot = path.join(sourceRoot, 'optimized');
 
 // Only images imported by the React UI are optimized. Original assets stay untouched.
 const usedImages = [
-  'mariastckersalt.png',
-  'maria-talk.png',
-  'mariawuw.png',
-  'milenahappystcker.png',
-  'milena-vogal.png',
-  'milenawow.png',
-  'geovana-smile-nobg.png',
-  'geovana-talk.png',
-  'geovana-wow.png',
-  'maria-aceno.png',
+  { source: 'movimento/maria/mariastckersalt.png', key: 'mariastckersalt.png' },
+  { source: 'movimento/maria/maria-talk.png', key: 'maria-talk.png' },
+  { source: 'quizz/mariawuw.png', key: 'mariawuw.png' },
+  { source: 'quizz/milenahappystcker.png', key: 'milenahappystcker.png' },
+  { source: 'movimento/milena/milena-vogal.png', key: 'milena-vogal.png' },
+  { source: 'movimento/milena/milenawow.png', key: 'milenawow.png' },
+  { source: 'movimento/geovana/geovana-smile-nobg.png', key: 'geovana-smile-nobg.png' },
+  { source: 'movimento/geovana/geovana-talk.png', key: 'geovana-talk.png' },
+  { source: 'quizz/geovana-wow.png', key: 'geovana-wow.png' },
+  { source: 'movimento/maria/maria-aceno.png', key: 'maria-aceno.png' },
+  { source: 'fundos/fundo-juventude-viva.jpg', key: 'fundos/fundo-juventude-viva.jpg' },
+  { source: 'fundos/fundo-herdeiros-da-terra.jpg', key: 'fundos/fundo-herdeiros-da-terra.jpg' },
 ];
 
 await mkdir(outputRoot, { recursive: true });
@@ -27,14 +29,17 @@ const manifestEntries = [];
 const report = [];
 let importIndex = 0;
 
-for (const filename of usedImages) {
-  const sourcePath = path.join(sourceRoot, filename);
+for (const { source, key } of usedImages) {
+  const sourcePath = path.join(sourceRoot, source);
   const metadata = await sharp(sourcePath).metadata();
   const originalBytes = (await stat(sourcePath)).size;
-  const isPoster = filename === 'maria-aceno.png';
+  const isPoster = key === 'maria-aceno.png';
+  const isEditorialBackground = key.startsWith('fundos/');
   const widths = isPoster
     ? [780]
-    : metadata.width <= 300
+    : isEditorialBackground
+      ? [640, 1280, 1920]
+      : metadata.width <= 300
       ? [metadata.width]
       : [...new Set([260, 520, 780].filter((width) => width < metadata.width).concat(metadata.width < 780 ? [metadata.width] : []))];
   const variants = { avif: [], webp: [] };
@@ -42,7 +47,7 @@ for (const filename of usedImages) {
   for (const width of widths) {
     const suffix = isPoster ? '' : `-${width}`;
     for (const format of isPoster ? ['webp'] : ['avif', 'webp']) {
-      const outputName = `${path.parse(filename).name}${suffix}.${format}`;
+      const outputName = `${path.parse(key).name}${suffix}.${format}`;
       const outputPath = path.join(outputRoot, outputName);
       const pipeline = sharp(sourcePath).resize({
         width,
@@ -65,7 +70,8 @@ for (const filename of usedImages) {
   }
 
   report.push({
-    original: filename,
+    original: key,
+    source,
     originalBytes,
     width: metadata.width,
     height: metadata.height,
