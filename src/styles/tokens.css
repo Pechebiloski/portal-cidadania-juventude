@@ -1,0 +1,30 @@
+:root {
+  color-scheme: light;
+  font-size: 100%;
+  font-family: "Inter", Arial, sans-serif;
+  color: #26343d;
+  background: #f7f9f8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --paper: #f7f9f8;
+  --paper-deep: #e9eff1;
+  --surface: #fff;
+  --ink: #26343d;
+  --ink-soft: #4d5b64;
+  --border: #596a74;
+  --line: #ccd6da;
+  --sage: #dceadf;
+  --blue: #3f6489;
+  --rose: #a8405a;
+  --green: #3f6b4c;
+  --purple: #6a4c9c;
+  --blue-tint: #dce6ef;
+  --rose-tint: #f3dfe3;
+  --green-tint: #e0e9de;
+  --purple-tint: #e5ddee;
+  --shadow: 0 0.3rem 0.9rem rgb(38 52 61 / 7%);
+  --radius-card: 1.25rem;
+  --content-width: 72rem;
+  --motion-fast: 180ms;
+  --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

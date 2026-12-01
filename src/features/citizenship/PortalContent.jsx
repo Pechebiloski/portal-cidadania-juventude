@@ -1,11 +1,12 @@
-import { ArrowRight, ExternalLink as ExternalLinkGlyph, GraduationCap, HeartHandshake, HeartPulse, Leaf, ShieldCheck, Sprout, Users } from 'lucide-react';
+import { ArrowRight, ExternalLink as ExternalLinkGlyph, HeartHandshake, ShieldCheck, Sprout } from 'lucide-react';
 import AppIcon from '../../components/ui/AppIcon.jsx';
 import Character from '../../components/ui/Character.jsx';
 import HistoryTimeline from '../history/HistoryTimeline.jsx';
 import MapExplorer from '../../components/ui/MapExplorer.jsx';
 import Tabs from '../../components/ui/Tabs.jsx';
 import { challenges, history, LEGAL_NOTICE, references, rights, supportTabs } from '../../data/citizenship/content.js';
-import { proposalData, mapData } from '../../data/proposals/content.js';
+import { proposalData } from '../../data/proposals/content.js';
+import { mapData } from '../../data/proposals/maps.js';
 
 function ExternalLink({ href, children, className = '' }) {
   return (

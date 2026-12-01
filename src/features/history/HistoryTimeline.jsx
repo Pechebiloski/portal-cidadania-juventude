@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
-import votingPhoto from '../../assets/linha do tempo/primeirovotofeminino.jpg';
-import laborPhoto from '../../assets/linha do tempo/getulio-vargas-clt.jpg';
-import constitutionPhoto from '../../assets/linha do tempo/assinatura-constituiição1988.jpg';
-import AppIcon from './AppIcon.jsx';
+import votingPhoto from '../../../assets/linha do tempo/primeirovotofeminino.jpg';
+import laborPhoto from '../../../assets/linha do tempo/getulio-vargas-clt.jpg';
+import constitutionPhoto from '../../../assets/linha do tempo/assinatura-constituiição1988.jpg';
+import AppIcon from '../../components/ui/AppIcon.jsx';
 
 const eventPhotos = {
   '1932': votingPhoto,

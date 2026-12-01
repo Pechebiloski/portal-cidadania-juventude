@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { collectionStickers, journeyStops } from '../data/content.js';
+import { collectionStickers, journeyStops } from '../../data/journey/content.js';
 
 const STORAGE_KEY = 'trilha-cidadania-jornada-v1';
 const LEGACY_BACKUP_KEY = `${STORAGE_KEY}-backup-v1`;

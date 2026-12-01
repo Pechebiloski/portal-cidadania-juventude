@@ -14,10 +14,10 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import AppIcon from './AppIcon.jsx';
-import Character from './Character.jsx';
-import { collectionBonusQuestion, collectionStickers, journeyStops } from '../data/content.js';
-import useJourneyProgress from '../hooks/useJourneyProgress.js';
+import AppIcon from '../../components/ui/AppIcon.jsx';
+import Character from '../../components/ui/Character.jsx';
+import { collectionBonusQuestion, collectionStickers, journeyStops } from '../../data/journey/content.js';
+import useJourneyProgress from './useJourneyProgress.js';
 
 const stopIcons = {
   play: Play,

@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Leaf, LockKeyhole, Sprout } from 'lucide-react';
-import AppIcon from './AppIcon.jsx';
-import Character from './Character.jsx';
-import MapExplorer from './MapExplorer.jsx';
-import Tabs from './Tabs.jsx';
-import { LEGAL_NOTICE, mapData, proposalData, references } from '../data/content.js';
-import youthBackground from '../../assets/fundos/fundo-juventude-viva.jpg';
-import planetBackground from '../../assets/fundos/fundo-herdeiros-da-terra.jpg';
-import { optimizedImages } from '../../assets/optimized/manifest.js';
+import AppIcon from '../../components/ui/AppIcon.jsx';
+import Character from '../../components/ui/Character.jsx';
+import MapExplorer from '../../components/ui/MapExplorer.jsx';
+import Tabs from '../../components/ui/Tabs.jsx';
+import { LEGAL_NOTICE, references } from '../../data/citizenship/content.js';
+import { proposalData } from '../../data/proposals/content.js';
+import { mapData } from '../../data/proposals/maps.js';
+import youthBackground from '../../../assets/fundos/fundo-juventude-viva.jpg';
+import planetBackground from '../../../assets/fundos/fundo-herdeiros-da-terra.jpg';
+import { optimizedImages } from '../../../assets/optimized/manifest.js';
 
 function Picture({ isYouth }) {
   const key = isYouth ? 'fundos/fundo-juventude-viva.jpg' : 'fundos/fundo-herdeiros-da-terra.jpg';
