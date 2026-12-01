@@ -15,8 +15,6 @@ import {
   Users,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { optimizedPoster } from '../assets/optimized/manifest.js';
-import presentationVideo from '../assets/video/lv_0_20261130185432.mp4';
 import AppIcon from './components/AppIcon.jsx';
 import Character from './components/Character.jsx';
 import HistoryTimeline from './components/HistoryTimeline.jsx';
@@ -24,6 +22,8 @@ import Journey from './components/Journey.jsx';
 import MapExplorer from './components/MapExplorer.jsx';
 import ProposalPage from './components/ProposalPage.jsx';
 import Tabs from './components/Tabs.jsx';
+import { optimizedImages } from '../assets/optimized/manifest.js';
+import homeCoverOriginal from '../assets/fundos/fundo-home-primeira-tela.jpg';
 import {
   challenges,
   history,
@@ -39,7 +39,6 @@ const navigation = [
   ['compreender', 'Compreender'],
   ['questionar', 'Questionar'],
   ['propor', 'Propor'],
-  ['assistir', 'Assistir'],
   ['apoio', 'Apoio'],
   ['participar', 'Participar'],
   ['fontes', 'Fontes'],
@@ -50,7 +49,6 @@ const sectionIcons = {
   compreender: CalendarDays,
   questionar: ShieldCheck,
   propor: Leaf,
-  assistir: Play,
   apoio: HeartPulse,
   participar: Users,
   fontes: GraduationCap,
@@ -72,6 +70,9 @@ function ExternalLink({ href, children, className = '' }) {
 }
 
 function Header() {
+  const cover = optimizedImages['fundos/fundo-home-primeira-tela.jpg'];
+  const coverSrcSet = (variants) => variants.map(({ src, width }) => `${src} ${width}w`).join(', ');
+
   return (
     <>
       <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -91,21 +92,21 @@ function Header() {
               <a className="text-link" href="#propor">Ir para as propostas</a>
             </div>
           </div>
-          <aside className="hero-art" aria-label="Personagens que acompanham a trilha">
-            <p className="hero-art-title">Suas guias nesta trilha</p>
-            <div className="hero-characters">
-              <div className="hero-character hero-millena">
-                <Character person="milena" alt="Millena" priority />
-              </div>
-              <div className="hero-character hero-geovana">
-                <Character person="geovana" alt="Geovana" priority />
-              </div>
-              <div className="hero-character hero-maria">
-                <Character person="maria" alt="Maria" priority />
-              </div>
-            </div>
-            <blockquote>“Ser cidadão é mais do que ter direitos: é também lutar por eles.”</blockquote>
-          </aside>
+          <figure className="hero-cover-art">
+            <picture>
+              <source type="image/avif" srcSet={coverSrcSet(cover.avif)} sizes="(max-width: 599px) calc(100vw - 1.25rem), (max-width: 999px) 90vw, 42vw" />
+              <source type="image/webp" srcSet={coverSrcSet(cover.webp)} sizes="(max-width: 599px) calc(100vw - 1.25rem), (max-width: 999px) 90vw, 42vw" />
+              <img
+                src={homeCoverOriginal}
+                alt="Ilustração de estudantes reunidos em uma página de caderno, com desenhos e materiais escolares."
+                width="4096"
+                height="2286"
+                fetchPriority="high"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
+          </figure>
         </div>
       </header>
     </>
@@ -284,36 +285,6 @@ function ProposalsSection({ onNavigate }) {
   );
 }
 
-function PresentationSection() {
-  return (
-    <section className="section-card stage-section" id="assistir" aria-labelledby="video-heading">
-      <SectionHeading
-        label="Etapa 5 · Assistir"
-        title="Apresentação da trilha"
-        id="video-heading"
-        description="Assista à apresentação em vídeo. Se o arquivo não estiver disponível, use a transcrição abaixo."
-      />
-      <div className="video-frame">
-        <video controls preload="metadata" poster={optimizedPoster}>
-          <source src={presentationVideo} type="video/mp4" />
-          Seu navegador não suporta vídeo HTML. Leia a transcrição disponível nesta página.
-        </video>
-      </div>
-      <details className="transcript">
-        <summary>Transcrição da apresentação</summary>
-        <div className="transcript-copy">
-          <p>
-            A apresentação apresenta cidadania como o exercício de direitos e deveres; explica
-            direitos constitucionais, marcos históricos e desafios atuais; e apresenta as propostas
-            estudantis Juventude Viva e Herdeiros do Planeta.
-          </p>
-          <p><strong>Arquivo ausente:</strong> caso o vídeo não apareça ou não seja reproduzido, este material continua disponível por texto nesta página.</p>
-        </div>
-      </details>
-    </section>
-  );
-}
-
 function SupportSection() {
   const tabs = supportTabs.map((group) => ({
     id: group.id,
@@ -344,7 +315,7 @@ function SupportSection() {
   return (
     <section className="section-card stage-section" id="apoio" aria-labelledby="support-heading">
       <SectionHeading
-        label="Etapa 6 · Apoio e Oportunidades"
+        label="Etapa 5 · Apoio e Oportunidades"
         title="Onde buscar ajuda e novas chances"
         id="support-heading"
         description="Conhecer seus direitos é o primeiro passo. Saiba onde encontrar canais oficiais."
@@ -365,7 +336,7 @@ function ParticipationSection() {
   return (
     <section className="section-card stage-section" id="participar" aria-labelledby="participate-heading">
       <SectionHeading
-        label="Etapa 7 · Participar"
+        label="Etapa 6 · Participar"
         title="A cidadania também começa com você"
         id="participate-heading"
         description="Transformar ideias em ação passa por espaços próximos da juventude e da comunidade."
@@ -395,7 +366,7 @@ function SourcesSection() {
   return (
     <section className="section-card stage-section" id="fontes" aria-labelledby="sources-heading">
       <SectionHeading
-        label="Etapa 8 · Fontes"
+        label="Etapa 7 · Fontes"
         title="Referências do trabalho"
         id="sources-heading"
       />
@@ -414,13 +385,13 @@ function SourcesSection() {
       ))}
       <details className="source-details">
         <summary>Justiça ambiental e responsabilidade intergeracional</summary>
-        <div className="transcript-copy">
+        <div className="detail-copy">
           <p><strong>JONAS, Hans. <em>O Princípio Responsabilidade</em>.</strong> A obra é citada apenas na justificativa da Proposta nº 19/2026.</p>
         </div>
       </details>
       <details className="source-details">
         <summary>Propostas elaboradas pelo grupo</summary>
-        <div className="transcript-copy">
+        <div className="detail-copy">
           <p>Propostas nº 18/2026 e nº 19/2026, elaboradas por Maria, Millena e Geovana em Araucária - PR, outubro de 2026.</p>
         </div>
       </details>
@@ -547,7 +518,6 @@ export default function App() {
         <HistorySection />
         <ChallengeSection />
         <ProposalsSection onNavigate={navigate} />
-        <PresentationSection />
         <SupportSection />
         <ParticipationSection />
         <SourcesSection />

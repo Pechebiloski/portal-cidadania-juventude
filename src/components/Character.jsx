@@ -74,7 +74,7 @@ export default function Character({
       alt={accessibleName}
       onError={() => setFailedSources((current) => new Set([...current, src, ...(compactSrc ? [compactSrc] : [])]))}
       loading={priority ? 'eager' : 'lazy'}
-      fetchPriority={priority ? 'high' : 'auto'}
+      fetchpriority={priority ? 'high' : 'auto'}
       decoding="async"
       sizes={sizes}
     />

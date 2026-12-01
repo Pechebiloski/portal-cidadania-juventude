@@ -6,7 +6,6 @@
     "width": 1087,
     "height": 2566,
     "hasAlpha": true,
-    "isPoster": false,
     "variants": {
       "avif": [
         {
@@ -57,7 +56,6 @@
     "width": 260,
     "height": 347,
     "hasAlpha": true,
-    "isPoster": false,
     "variants": {
       "avif": [
         {
@@ -84,7 +82,6 @@
     "width": 988,
     "height": 2492,
     "hasAlpha": true,
-    "isPoster": false,
     "variants": {
       "avif": [
         {
@@ -135,7 +132,6 @@
     "width": 1162,
     "height": 1631,
     "hasAlpha": true,
-    "isPoster": false,
     "variants": {
       "avif": [
         {
@@ -186,7 +182,6 @@
     "width": 260,
     "height": 347,
     "hasAlpha": true,
-    "isPoster": false,
     "variants": {
       "avif": [
         {
@@ -213,7 +208,6 @@
     "width": 1080,
     "height": 2190,
     "hasAlpha": true,
-    "isPoster": false,
     "variants": {
       "avif": [
         {
@@ -264,7 +258,6 @@
     "width": 260,
     "height": 347,
     "hasAlpha": true,
-    "isPoster": false,
     "variants": {
       "avif": [
         {
@@ -291,7 +284,6 @@
     "width": 260,
     "height": 347,
     "hasAlpha": true,
-    "isPoster": false,
     "variants": {
       "avif": [
         {
@@ -318,7 +310,6 @@
     "width": 798,
     "height": 2061,
     "hasAlpha": true,
-    "isPoster": false,
     "variants": {
       "avif": [
         {
@@ -363,49 +354,28 @@
     }
   },
   {
-    "original": "maria-aceno.png",
-    "source": "movimento/maria/maria-aceno.png",
-    "originalBytes": 1443069,
-    "width": 1262,
-    "height": 2583,
-    "hasAlpha": true,
-    "isPoster": true,
-    "variants": {
-      "avif": [],
-      "webp": [
-        {
-          "variable": "optimizedImage38",
-          "width": 780,
-          "bytes": 102398,
-          "filename": "maria-aceno.webp"
-        }
-      ]
-    }
-  },
-  {
     "original": "fundos/fundo-juventude-viva.jpg",
     "source": "fundos/fundo-juventude-viva.jpg",
     "originalBytes": 3262741,
     "width": 4096,
     "height": 2286,
     "hasAlpha": false,
-    "isPoster": false,
     "variants": {
       "avif": [
         {
-          "variable": "optimizedImage39",
+          "variable": "optimizedImage38",
           "width": 640,
           "bytes": 42086,
           "filename": "fundo-juventude-viva-640.avif"
         },
         {
-          "variable": "optimizedImage41",
+          "variable": "optimizedImage40",
           "width": 1280,
           "bytes": 106232,
           "filename": "fundo-juventude-viva-1280.avif"
         },
         {
-          "variable": "optimizedImage43",
+          "variable": "optimizedImage42",
           "width": 1920,
           "bytes": 177665,
           "filename": "fundo-juventude-viva-1920.avif"
@@ -413,19 +383,19 @@
       ],
       "webp": [
         {
-          "variable": "optimizedImage40",
+          "variable": "optimizedImage39",
           "width": 640,
           "bytes": 56120,
           "filename": "fundo-juventude-viva-640.webp"
         },
         {
-          "variable": "optimizedImage42",
+          "variable": "optimizedImage41",
           "width": 1280,
           "bytes": 148460,
           "filename": "fundo-juventude-viva-1280.webp"
         },
         {
-          "variable": "optimizedImage44",
+          "variable": "optimizedImage43",
           "width": 1920,
           "bytes": 245104,
           "filename": "fundo-juventude-viva-1920.webp"
@@ -440,23 +410,22 @@
     "width": 4096,
     "height": 2286,
     "hasAlpha": false,
-    "isPoster": false,
     "variants": {
       "avif": [
         {
-          "variable": "optimizedImage45",
+          "variable": "optimizedImage44",
           "width": 640,
           "bytes": 38018,
           "filename": "fundo-herdeiros-da-terra-640.avif"
         },
         {
-          "variable": "optimizedImage47",
+          "variable": "optimizedImage46",
           "width": 1280,
           "bytes": 91024,
           "filename": "fundo-herdeiros-da-terra-1280.avif"
         },
         {
-          "variable": "optimizedImage49",
+          "variable": "optimizedImage48",
           "width": 1920,
           "bytes": 151965,
           "filename": "fundo-herdeiros-da-terra-1920.avif"
@@ -464,22 +433,72 @@
       ],
       "webp": [
         {
-          "variable": "optimizedImage46",
+          "variable": "optimizedImage45",
           "width": 640,
           "bytes": 49432,
           "filename": "fundo-herdeiros-da-terra-640.webp"
         },
         {
-          "variable": "optimizedImage48",
+          "variable": "optimizedImage47",
           "width": 1280,
           "bytes": 119352,
           "filename": "fundo-herdeiros-da-terra-1280.webp"
         },
         {
-          "variable": "optimizedImage50",
+          "variable": "optimizedImage49",
           "width": 1920,
           "bytes": 200062,
           "filename": "fundo-herdeiros-da-terra-1920.webp"
+        }
+      ]
+    }
+  },
+  {
+    "original": "fundos/fundo-home-primeira-tela.jpg",
+    "source": "fundos/fundo-home-primeira-tela.jpg",
+    "originalBytes": 3303848,
+    "width": 4096,
+    "height": 2286,
+    "hasAlpha": false,
+    "variants": {
+      "avif": [
+        {
+          "variable": "optimizedImage50",
+          "width": 640,
+          "bytes": 30695,
+          "filename": "fundo-home-primeira-tela-640.avif"
+        },
+        {
+          "variable": "optimizedImage52",
+          "width": 1280,
+          "bytes": 86903,
+          "filename": "fundo-home-primeira-tela-1280.avif"
+        },
+        {
+          "variable": "optimizedImage54",
+          "width": 1920,
+          "bytes": 153286,
+          "filename": "fundo-home-primeira-tela-1920.avif"
+        }
+      ],
+      "webp": [
+        {
+          "variable": "optimizedImage51",
+          "width": 640,
+          "bytes": 41562,
+          "filename": "fundo-home-primeira-tela-640.webp"
+        },
+        {
+          "variable": "optimizedImage53",
+          "width": 1280,
+          "bytes": 118120,
+          "filename": "fundo-home-primeira-tela-1280.webp"
+        },
+        {
+          "variable": "optimizedImage55",
+          "width": 1920,
+          "bytes": 211112,
+          "filename": "fundo-home-primeira-tela-1920.webp"
         }
       ]
     }

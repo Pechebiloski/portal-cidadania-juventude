@@ -409,8 +409,9 @@ export default function Journey({ onNavigate }) {
       {completedStops.length === journeyStops.length && (
         <div className="completion-note" role="status">
           <Character person="geovana" pose="wow" alt="Geovana" />
+          <div className="completion-copy">
           <h3>Trilha concluída.</h3>
-          <p>Confira as propostas e os canais de apoio, incluindo o CVV 188.</p>
+          <p>Parabéns por concluir a trilha. Conheça as propostas estudantis e continue explorando os conteúdos do portal.</p>
           {!earnedStickerIds.includes(collectionBonusQuestion.rewardId) && (
             <div className="album-bonus">
               <p>A trilha terminou. Responda uma pergunta bônus para conquistar a última figurinha do álbum.</p>
@@ -424,9 +425,17 @@ export default function Journey({ onNavigate }) {
             </div>
           )}
           {earnedStickerIds.includes(collectionBonusQuestion.rewardId) && <p className="album-complete-note">Álbum completo: as nove figurinhas foram conquistadas.</p>}
-          <button type="button" className="text-link" onClick={() => onNavigate('juventude-viva')}>
+          <button type="button" className="button button-primary" onClick={() => onNavigate('juventude-viva')}>
             Conhecer as propostas
           </button>
+          <a className="text-link completion-explore-link" href="#conteudo">Continuar explorando o portal</a>
+          <aside className="completion-support-note" aria-labelledby="completion-support-title">
+            <span className="step-kicker">Um canal para quando precisar</span>
+            <h4 id="completion-support-title">Apoio emocional</h4>
+            <p>Se você ou alguém precisar conversar, o CVV oferece apoio emocional gratuito e sigiloso pelo 188, 24 horas por dia. Esse canal não substitui acompanhamento psicológico ou atendimento clínico.</p>
+            <a href="https://www.cvv.org.br/" target="_blank" rel="noopener noreferrer">Conheça o CVV</a>
+          </aside>
+          </div>
         </div>
       )}
     </section>

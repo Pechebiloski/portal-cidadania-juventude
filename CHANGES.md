@@ -136,3 +136,24 @@
 - Substituída a lista histórica por mural cronológico responsivo e visualização ampliada em diálogo acessível. Foram associadas imagens a 1932, 1943 e 1988; a autoria original não veio nos arquivos e isso está indicado na interface. Imagens sem correspondência segura não foram associadas a eventos.
 - Atualizado o script reproduzível de otimização para ler os assets nas pastas atuais e gerar 51 variantes derivadas, sem modificar os originais.
 - Build de produção concluído. Permanecem pendentes os créditos e a proveniência fotográfica original das três imagens usadas.
+
+## Ajustes prioritários de responsividade e remoção do vídeo — 01/12/2026
+
+- Ajustada a composição mobile da home para evitar largura intrínseca excedente no título, ações e painel de personagens; a navegação compacta passa a ter uma coluna em celulares estreitos.
+- Rebalanceada a faixa de navegação desktop para oito entradas após remover a seção de vídeo, sem deixar uma coluna vazia.
+- Refinados espaçamentos e tamanhos de leitura no percurso, quiz, álbum, mural histórico, capas das propostas, abas e diálogos em celular, preservando o enquadramento integral das ilustrações das propostas.
+- Removidos do portal o player, poster, seção de apresentação e item órfão da navegação. A transcrição não continha informações exclusivas; direitos, história, desafios e propostas já têm seções próprias.
+- Mantida a primeira parada da jornada e sua persistência, agora apresentada como “Introdução”; preservado o ID legado para não afetar progresso salvo.
+- Removidos imports e estilos exclusivos do vídeo e o poster do manifesto de otimização. O arquivo original de mídia foi preservado; o script agora gera 50 variantes sem o poster.
+- Emulada a home e as duas propostas em 320, 360, 375, 390, 430, 768, 1366 e 1920 px; a largura do documento correspondeu à viewport em todos os tamanhos. A navegação deslizável permanece confinada ao próprio componente.
+- Testados os quatro passos da proposta e o fluxo da primeira parada do quiz, com abertura do diálogo, seleção, feedback correto e desbloqueio de uma figurinha. O mural e seu diálogo de fotografia também foram conferidos em 375 px.
+- Build e verificações `git diff --check` e `git diff --cached --check` concluídos.
+
+## Capa inicial e contextualização do CVV — 01/12/2026
+
+- Integrada à abertura a arte original `assets/fundos/fundo-home-primeira-tela.jpg`, com variantes responsivas AVIF/WebP no manifesto e fallback para o arquivo original; o script de otimização aceita processar uma chave individual sem substituir os demais registros do manifesto.
+- A capa mantém proporção e enquadramento integral, com prioridade de carregamento na primeira tela.
+- O encerramento da jornada agora celebra a conclusão, conduz às propostas e oferece um link para continuar explorando o portal. O CVV 188 permanece em bloco complementar com contexto de apoio emocional e esclarecimento de que não substitui atendimento psicológico ou clínico.
+- Build de produção concluído; a capa foi conferida visualmente em 375, 768 e 1366 px e carregou as variantes AVIF adequadas a cada largura, sem corte ou overflow horizontal.
+- O encerramento foi conferido em 375 e 1366 px com estado de jornada completa temporário no preview; hierarquia de celebração/propostas e bloco complementar do CVV foram verificados. O valor de localStorage anterior foi restaurado após o teste.
+- `git diff --check` e `git diff --cached --check` concluídos sem erros.

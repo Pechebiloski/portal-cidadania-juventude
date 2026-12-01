@@ -9,7 +9,7 @@ import youthBackground from '../../assets/fundos/fundo-juventude-viva.jpg';
 import planetBackground from '../../assets/fundos/fundo-herdeiros-da-terra.jpg';
 import { optimizedImages } from '../../assets/optimized/manifest.js';
 
-function Picture({ proposal, isYouth }) {
+function Picture({ isYouth }) {
   const key = isYouth ? 'fundos/fundo-juventude-viva.jpg' : 'fundos/fundo-herdeiros-da-terra.jpg';
   const variants = optimizedImages[key];
   const fallback = isYouth ? youthBackground : planetBackground;
@@ -17,7 +17,7 @@ function Picture({ proposal, isYouth }) {
   return <picture className="proposal-hero-picture">
     {variants?.avif?.length > 0 && <source type="image/avif" srcSet={srcSet(variants.avif)} sizes="(max-width: 760px) 100vw, 48vw" />}
     {variants?.webp?.length > 0 && <source type="image/webp" srcSet={srcSet(variants.webp)} sizes="(max-width: 760px) 100vw, 48vw" />}
-    <img src={fallback} alt={isYouth ? 'Estudantes conversam à sombra de uma árvore.' : 'Jovem planta uma muda.'} fetchPriority="high" decoding="async" />
+    <img src={fallback} alt={isYouth ? 'Estudantes conversam à sombra de uma árvore.' : 'Jovem planta uma muda.'} fetchpriority="high" decoding="async" />
   </picture>;
 }
 
@@ -49,8 +49,8 @@ export default function ProposalPage({ proposal, onNavigate }) {
   const [activeStep, setActiveStep] = useState(0);
   const title = proposal.title.replace(/^Programa\s+/, '');
   return <main className={`proposal-page ${isYouth ? 'theme-youth' : 'theme-planet'}`}>
-    <nav className="proposal-nav" aria-label="Navegação da proposta"><button className="button button-subtle" type="button" onClick={() => onNavigate('')}><AppIcon icon={ArrowLeft} size="small" /> Voltar à trilha</button><span>Proposta estudantil · {proposal.number}/2026</span></nav>
-    <header className="proposal-hero" id="topo"><div className="proposal-hero-copy"><span className="proposal-number">Proposta de Projeto de Lei nº {proposal.number}/2026</span><h1>{title}</h1><p className="proposal-subtitle">{proposal.subtitle}</p><p className="legal-notice"><strong>{LEGAL_NOTICE}</strong></p><button className="button button-primary" type="button" onClick={() => { setActiveStep(0); document.getElementById('proposal-journey')?.scrollIntoView({ behavior: 'smooth' }); }}>Explorar proposta <AppIcon icon={ArrowRight} size="small" /></button></div><div className="proposal-hero-art"><Picture proposal={proposal} isYouth={isYouth} /><div className="proposal-hero-character"><Character person={isYouth ? 'milena' : 'geovana'} pose="talk" alt="" /></div></div></header>
+    <nav className="proposal-nav" aria-label="Navegação da proposta"><button className="button button-subtle" type="button" onClick={() => onNavigate('')}><AppIcon icon={ArrowLeft} size="small" /> Voltar à trilha</button><span>Proposta estudantil · {proposal.number}</span></nav>
+    <header className="proposal-hero" id="topo"><div className="proposal-hero-copy"><span className="proposal-number">Proposta de Projeto de Lei nº {proposal.number}</span><h1>{title}</h1><p className="proposal-subtitle">{proposal.subtitle}</p><p className="legal-notice"><strong>{LEGAL_NOTICE}</strong></p><button className="button button-primary" type="button" onClick={() => { setActiveStep(0); document.getElementById('proposal-journey')?.scrollIntoView({ behavior: 'smooth' }); }}>Explorar proposta <AppIcon icon={ArrowRight} size="small" /></button></div><div className="proposal-hero-art"><Picture isYouth={isYouth} /></div></header>
     <section className="proposal-journey" id="proposal-journey" aria-label="Conteúdo da proposta">
       <div className="proposal-stepper"><div className="proposal-stepper-heading"><span className="step-kicker">Explore em etapas</span><span aria-live="polite">Etapa {activeStep + 1} de {steps.length}</span></div><nav className="proposal-step-list" aria-label="Etapas da proposta">{steps.map((step, index) => <button type="button" key={step} aria-current={activeStep === index ? 'step' : undefined} onClick={() => setActiveStep(index)}><span>{String(index + 1).padStart(2, '0')}</span>{step}</button>)}</nav><div className="proposal-step-controls"><button className="button button-subtle" type="button" disabled={activeStep === 0} onClick={() => setActiveStep((step) => step - 1)}><AppIcon icon={ArrowLeft} size="small" /> Anterior</button><button className="button button-primary" type="button" disabled={activeStep === steps.length - 1} onClick={() => setActiveStep((step) => step + 1)}>Próxima <AppIcon icon={ArrowRight} size="small" /></button></div></div>
       <div className="proposal-step-content" key={activeStep}>

@@ -522,11 +522,11 @@ export const journeyStops = [
   {
     id: 'assistir',
     rewardId: 'maria-hero',
-    title: 'Assistir',
-    icon: 'play',
+    title: 'Introdução',
+    icon: 'book',
     sticker: 'maria',
     read:
-      'A apresentação resume a trilha: direitos, marcos históricos, desafios atuais e propostas estudantis.',
+      'Conheça o propósito da trilha e diferencie as propostas elaboradas por estudantes das leis em vigor.',
     question: 'As propostas nº 18/2026 e nº 19/2026 são leis em vigor?',
     options: ['Sim', 'Não'],
     correct: 1,
