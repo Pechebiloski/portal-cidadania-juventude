@@ -30,7 +30,26 @@ function Header() {
   return (
     <>
       <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
-      <header className="hero" id="topo">
+      <header
+        className="hero"
+        id="topo"
+      >
+        <div className="hero-atmosphere" aria-hidden="true" />
+        <figure className="hero-cover-art">
+          <picture>
+            <source type="image/avif" srcSet={coverSrcSet(cover.avif)} sizes="100vw" />
+            <source type="image/webp" srcSet={coverSrcSet(cover.webp)} sizes="100vw" />
+            <img
+              src={homeCoverOriginal}
+              alt="Ilustração de estudantes reunidos em uma página de caderno, com desenhos e materiais escolares."
+              width="4096"
+              height="2286"
+              fetchpriority="high"
+              loading="eager"
+              decoding="async"
+            />
+          </picture>
+        </figure>
         <div className="hero-inner">
           <div className="hero-copy">
             <span className="eyebrow">Projeto escolar · Araucária - PR</span>
@@ -46,21 +65,6 @@ function Header() {
               <a className="text-link" href="#propor">Ir para as propostas</a>
             </div>
           </div>
-          <figure className="hero-cover-art">
-            <picture>
-              <source type="image/avif" srcSet={coverSrcSet(cover.avif)} sizes="(max-width: 599px) calc(100vw - 1.25rem), (max-width: 999px) 90vw, 42vw" />
-              <source type="image/webp" srcSet={coverSrcSet(cover.webp)} sizes="(max-width: 599px) calc(100vw - 1.25rem), (max-width: 999px) 90vw, 42vw" />
-              <img
-                src={homeCoverOriginal}
-                alt="Ilustração de estudantes reunidos em uma página de caderno, com desenhos e materiais escolares."
-                width="4096"
-                height="2286"
-                fetchPriority="high"
-                loading="eager"
-                decoding="async"
-              />
-            </picture>
-          </figure>
         </div>
       </header>
     </>

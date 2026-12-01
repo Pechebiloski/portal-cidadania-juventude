@@ -1,5 +1,15 @@
 # Histórico de alterações
 
+## Reestruturação técnica, documentação, segurança e identidade visual — 01/12/2026
+
+- Organizados os módulos React por aplicação, layout, interface, jornada, história, propostas e domínio dos dados; `src/data/content.js` permanece como camada de compatibilidade.
+- Documentadas arquitetura, segurança e manutenção de conteúdo; o README agora descreve a execução e publicação e o texto original das propostas foi preservado em `docs/PROPOSTAS-ORIGINAIS.md`.
+- Atualizados tokens e estilos para texto neutro escuro, fundo claro e acentos verdes, azuis e roxos, com leitura editorial mais contínua nas seções da home.
+- Refinado o hero para manter a base clara em telas móveis e desktop; favicon.svg e apple-touch-icon.png são derivados otimizados de public/favicon.jpg.
+- Removidos estilos órfãos do antigo hero com personagens; mantida a ilustração original da capa e o componente reutilizável de personagens.
+- Mantido o widget VLibras e retirado o inicializador duplicado; configurado carregamento deferido e adicionados cabeçalhos de segurança locais, com CSP em modo Report-Only.
+- Auditoria de dependências concluída sem vulnerabilidades reportadas. Build Vite validado; validações de navegação e responsividade seguem registradas no relatório da etapa.
+
 ## Revisão acadêmica e referências — 29/11/2026
 
 - Corrigidas as explicações das regras de voto e contextualizados os marcos eleitorais de 1932, 1933 e 1988.
