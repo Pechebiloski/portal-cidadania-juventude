@@ -1,52 +1,55 @@
-```markdown
 # Cidadania e Juventude
 
-Portal interativo desenvolvido para apresentar duas propostas estudantis de projeto de lei criadas por **Maria**, **Millena** e **Geovana** (Ensino Médio — Araucária, Paraná, 29 de outubro de 2026), focadas em saúde mental juvenil e responsabilidade ambiental intergeracional.
+Portal interativo desenvolvido para apresentar duas propostas estudantis de projetos de lei elaboradas por **Maria, Millena e Geovana**, estudantes do Ensino Médio de Araucária, Paraná.
 
-- **Portal ao vivo:** https://portal-cidadania-juventude.vercel.app
-- **Repositório:** `Pechebiloski/portal-cidadania-juventude`
+O projeto reúne conteúdo educativo, recursos visuais e navegação interativa para aproximar os jovens de temas relacionados à cidadania, saúde mental e responsabilidade ambiental.
 
-## Propostas reunidas
+**Acesse:** [Portal Cidadania e Juventude](https://portal-cidadania-juventude.vercel.app)
 
-### Projeto de Lei nº 18/2026 — Saúde Mental e Bem-Estar (*Programa "Juventude Viva"*)
-Propõe ações de prevenção, acolhimento, escuta e encaminhamento psicológico para jovens, integrando escolas, rede pública de saúde e assistência social, com foco no combate ao estigma e no respeito ao sigilo e à privacidade.
+## Propostas estudantis
 
-### Projeto de Lei nº 19/2026 — Direito Ambiental e Intergeracional (*Programa "Herdeiros do Planeta"*)
-Propõe educação ambiental, cuidado com espaços verdes escolares, sustentabilidade no cotidiano e responsabilidade intergeracional (alinhada ao art. 225 da Constituição Federal e ao princípio da responsabilidade), visando proteger o futuro de crianças e adolescentes.
+### PL nº 18/2026 — Juventude Viva
+**Saúde Mental e Bem-Estar**
 
-## Stack e como rodar localmente
+Propõe ações de prevenção, acolhimento e orientação psicológica para jovens, promovendo a integração entre escolas, saúde pública e assistência social, com atenção ao combate ao estigma e à privacidade.
 
-- **Stack:** React, Vite, JavaScript, CSS e ícones Lucide.
+### PL nº 19/2026 — Herdeiros do Planeta
+**Direito Ambiental e Intergeracional**
+
+Propõe iniciativas de educação ambiental, preservação de espaços verdes e sustentabilidade, incentivando a responsabilidade coletiva com as futuras gerações.
+
+## Tecnologias
+
+- React
+- Vite
+- JavaScript
+- CSS
+- Lucide Icons
+
+## Executar localmente
 
 ```bash
-git clone [https://github.com/Pechebiloski/portal-cidadania-juventude.git](https://github.com/Pechebiloski/portal-cidadania-juventude.git)
+git clone https://github.com/Pechebiloski/portal-cidadania-juventude.git
 cd portal-cidadania-juventude
 npm install
 npm run dev
-
 ```
 
-Para gerar o build de produção:
+Para gerar a versão de produção:
 
 ```bash
 npm run build
-
 ```
 
-## Sobre o desenvolvimento
+## Desenvolvimento
 
-Projeto construído por estudante de Ciência da Computação em formação na base técnica, unindo interface web, recursos visuais e navegação interativa para apoiar a apresentação escolar das propostas. Documentação adicional do histórico e do sistema visual encontra-se em `CHANGES.md` e `DESIGN_SYSTEM.md`.
+Projeto desenvolvido como experiência prática durante a formação em Ciência da Computação, envolvendo desenvolvimento de interfaces, organização de componentes, navegação interativa, recursos visuais e estruturação de conteúdo.
+
+A documentação complementar está disponível em:
+
+- `CHANGES.md` — histórico de alterações.
+- `DESIGN_SYSTEM.md` — documentação do sistema visual.
 
 ## Aviso
 
-Conteúdo de caráter **estudantil e educativo**, sem caráter de lei aprovada ou ato normativo oficial.
-
-```
-
-<ElicitationsGroup message="Se quiser fazer mais algum ajuste antes de subir:">
-  <Elicitation label="Deixar o README ainda mais curto" query="Deixe o README bem enxuto, em poucas linhas, mantendo o link do site, o resumo dos dois projetos de lei e os comandos locais."/>
-  <Elicitation label="Revisar texto para portfólio" query="Ajuste o texto do README para ficar mais objetivo e claro sobre a minha participação como estudante construindo base."/>
-  <Elicitation label="Preparar mensagem do WhatsApp" query="Me dê uma mensagem curta e pronta para mandar o vídeo e o link no WhatsApp."/>
-</ElicitationsGroup>
-
-```
+Este projeto possui finalidade exclusivamente estudantil e educativa. As propostas apresentadas não constituem leis aprovadas nem atos normativos oficiais.
