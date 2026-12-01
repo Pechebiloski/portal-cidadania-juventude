@@ -1,115 +1,17 @@
-import {
-  ArrowDown,
-  ArrowRight,
-  BookOpen,
-  CalendarDays,
-  ChevronDown,
-  ExternalLink as ExternalLinkGlyph,
-  GraduationCap,
-  HeartHandshake,
-  HeartPulse,
-  Leaf,
-  Play,
-  ShieldCheck,
-  Sprout,
-  Users,
-} from 'lucide-react';
-import { useEffect, useState } from 'react';
-import AppIcon from './components/AppIcon.jsx';
-import Character from './components/Character.jsx';
-import HistoryTimeline from './components/HistoryTimeline.jsx';
-import Journey from './components/Journey.jsx';
-import MapExplorer from './components/MapExplorer.jsx';
-import ProposalPage from './components/ProposalPage.jsx';
-import Tabs from './components/Tabs.jsx';
-import { optimizedImages } from '../assets/optimized/manifest.js';
-import homeCoverOriginal from '../assets/fundos/fundo-home-primeira-tela.jpg';
-import {
-  challenges,
-  history,
-  LEGAL_NOTICE,
-  proposalData,
-  references,
-  rights,
-  supportTabs,
-} from './data/content.js';
-
-const navigation = [
-  ['conhecer', 'Conhecer'],
-  ['compreender', 'Compreender'],
-  ['questionar', 'Questionar'],
-  ['propor', 'Propor'],
-  ['apoio', 'Apoio'],
-  ['participar', 'Participar'],
-  ['fontes', 'Fontes'],
-];
-
-const sectionIcons = {
-  conhecer: BookOpen,
-  compreender: CalendarDays,
-  questionar: ShieldCheck,
-  propor: Leaf,
-  apoio: HeartPulse,
-  participar: Users,
-  fontes: GraduationCap,
-};
-
-function getProposalFromLocation() {
-  const slug = new URLSearchParams(window.location.search).get('proposta');
-  if (slug === proposalData.juventude.route) return proposalData.juventude;
-  if (slug === proposalData.herdeiros.route) return proposalData.herdeiros;
-  return null;
-}
+import { ArrowRight, ExternalLink as ExternalLinkGlyph, GraduationCap, HeartHandshake, HeartPulse, Leaf, ShieldCheck, Sprout, Users } from 'lucide-react';
+import AppIcon from '../../components/ui/AppIcon.jsx';
+import Character from '../../components/ui/Character.jsx';
+import HistoryTimeline from '../history/HistoryTimeline.jsx';
+import MapExplorer from '../../components/ui/MapExplorer.jsx';
+import Tabs from '../../components/ui/Tabs.jsx';
+import { challenges, history, LEGAL_NOTICE, references, rights, supportTabs } from '../../data/citizenship/content.js';
+import { proposalData, mapData } from '../../data/proposals/content.js';
 
 function ExternalLink({ href, children, className = '' }) {
   return (
     <a className={className} href={href} target="_blank" rel="noopener noreferrer">
       {children}
     </a>
-  );
-}
-
-function Header() {
-  const cover = optimizedImages['fundos/fundo-home-primeira-tela.jpg'];
-  const coverSrcSet = (variants) => variants.map(({ src, width }) => `${src} ${width}w`).join(', ');
-
-  return (
-    <>
-      <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
-      <header className="hero" id="topo">
-        <div className="hero-inner">
-          <div className="hero-copy">
-            <span className="eyebrow">Projeto escolar · Araucária - PR</span>
-            <h1>Cidadania começa quando conhecemos nossos direitos.</h1>
-            <p>
-              Uma trilha aberta para conhecer direitos, compreender a história da participação
-              política e transformar ideias em propostas responsáveis.
-            </p>
-            <div className="hero-actions">
-              <a className="button button-primary" href="#trilha">
-                Começar a trilha <AppIcon icon={ArrowDown} size="small" />
-              </a>
-              <a className="text-link" href="#propor">Ir para as propostas</a>
-            </div>
-          </div>
-          <figure className="hero-cover-art">
-            <picture>
-              <source type="image/avif" srcSet={coverSrcSet(cover.avif)} sizes="(max-width: 599px) calc(100vw - 1.25rem), (max-width: 999px) 90vw, 42vw" />
-              <source type="image/webp" srcSet={coverSrcSet(cover.webp)} sizes="(max-width: 599px) calc(100vw - 1.25rem), (max-width: 999px) 90vw, 42vw" />
-              <img
-                src={homeCoverOriginal}
-                alt="Ilustração de estudantes reunidos em uma página de caderno, com desenhos e materiais escolares."
-                width="4096"
-                height="2286"
-                fetchPriority="high"
-                loading="eager"
-                decoding="async"
-              />
-            </picture>
-          </figure>
-        </div>
-      </header>
-    </>
   );
 }
 
@@ -120,54 +22,6 @@ function SectionHeading({ label, title, description, id }) {
       <h2 id={id}>{title}</h2>
       {description && <p>{description}</p>}
     </div>
-  );
-}
-
-function MobileNavigation({ activeSection, visitedSections }) {
-  const activeEntry = navigation.find(([id]) => id === activeSection);
-  const activeLabel = activeEntry?.[1] ?? 'Jornada gamificada';
-  const ActiveIcon = sectionIcons[activeSection] ?? Play;
-
-  function closeMenu(event) {
-    event.currentTarget.closest('details')?.removeAttribute('open');
-  }
-
-  return (
-    <details className="mobile-navigation">
-      <summary>
-        <span className="mobile-navigation-label">Agora</span>
-        <span className="mobile-navigation-current">
-          <AppIcon icon={ActiveIcon} size="small" />
-          {activeLabel}
-        </span>
-        <AppIcon className="mobile-navigation-chevron" icon={ChevronDown} size="small" />
-      </summary>
-      <nav aria-label="Acesso rápido às etapas">
-        <a
-          className={activeSection === 'trilha' ? 'is-current' : visitedSections.has('trilha') ? 'is-visited' : ''}
-          href="#trilha"
-          aria-current={activeSection === 'trilha' ? 'step' : undefined}
-          onClick={closeMenu}
-        >
-          <b>•</b><AppIcon icon={Play} size="small" />Jornada gamificada
-        </a>
-        {navigation.map(([id, label], index) => {
-          const Icon = sectionIcons[id];
-          const current = activeSection === id;
-          return (
-            <a
-              className={current ? 'is-current' : visitedSections.has(id) ? 'is-visited' : ''}
-              href={`#${id}`}
-              key={id}
-              aria-current={current ? 'step' : undefined}
-              onClick={closeMenu}
-            >
-              <b>{index + 1}</b><AppIcon icon={Icon} size="small" />{label}
-            </a>
-          );
-        })}
-      </nav>
-    </details>
   );
 }
 
@@ -399,130 +253,16 @@ function SourcesSection() {
   );
 }
 
-function Footer() {
+export default function PortalContent({ onNavigate }) {
   return (
-    <footer className="app-footer">
-      <div>
-        <p><strong>Trilha da Cidadania e Juventude</strong></p>
-        <p>Maria, Millena e Geovana · Araucária - PR · outubro de 2026</p>
-        <p>Projeto informativo. As propostas não são leis em vigor.</p>
-      </div>
-      <a href="#topo">Voltar ao topo</a>
-    </footer>
-  );
-}
-
-export default function App() {
-  const [proposal, setProposal] = useState(getProposalFromLocation);
-  const [activeSection, setActiveSection] = useState('trilha');
-  const [visitedSections, setVisitedSections] = useState(() => new Set());
-
-  function navigate(route) {
-    const url = new URL(window.location.href);
-    if (route) url.searchParams.set('proposta', route);
-    else url.searchParams.delete('proposta');
-    window.history.pushState({}, '', `${url.pathname}${url.search}${url.hash}`);
-    setProposal(route ? getProposalFromLocation() : null);
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }
-
-  useEffect(() => {
-    function syncRoute() {
-      setProposal(getProposalFromLocation());
-      window.scrollTo({ top: 0, behavior: 'auto' });
-    }
-    window.addEventListener('popstate', syncRoute);
-    return () => window.removeEventListener('popstate', syncRoute);
-  }, []);
-
-  useEffect(() => {
-    document.title = proposal
-      ? `${proposal.title} | Proposta ${proposal.number}`
-      : 'Trilha da Cidadania e Juventude';
-  }, [proposal]);
-
-  useEffect(() => {
-    if (proposal) return undefined;
-    const sections = ['trilha', ...navigation.map(([id]) => id)]
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
-    if (!('IntersectionObserver' in window)) return undefined;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const journey = document.getElementById('trilha');
-        if (
-          window.innerWidth >= 1000 &&
-          journey &&
-          window.scrollY < journey.offsetTop - window.innerHeight * 0.55
-        ) {
-          setActiveSection('trilha');
-          return;
-        }
-        const readingLine = window.innerHeight * 0.2;
-        const visibleSection =
-          sections.find((section) => {
-            const bounds = section.getBoundingClientRect();
-            return bounds.top <= readingLine && bounds.bottom > readingLine;
-          }) ?? sections.find((section) => section.getBoundingClientRect().top > readingLine);
-        if (!visibleSection) return;
-
-        setActiveSection(visibleSection.id);
-        setVisitedSections((current) => {
-          if (current.has(visibleSection.id)) return current;
-          return new Set(current).add(visibleSection.id);
-        });
-      },
-      { rootMargin: '-15% 0px -70% 0px', threshold: 0 },
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, [proposal]);
-
-  if (proposal) {
-    return <ProposalPage proposal={proposal} onNavigate={navigate} />;
-  }
-
-  return (
-    <div className="site-shell">
-      <Header />
-      <MobileNavigation activeSection={activeSection} visitedSections={visitedSections} />
-      <nav className="stage-nav" aria-label="Jornada e etapas do portal">
-        <a
-          className={`stage-nav-journey${visitedSections.has('trilha') ? ' is-visited' : ''}`}
-          href="#trilha"
-          aria-current={activeSection === 'trilha' ? 'step' : undefined}
-        >
-          <AppIcon icon={Play} size="small" />
-          Jornada gamificada
-        </a>
-        {navigation.map(([id, label], index) => {
-          const Icon = sectionIcons[id];
-          const current = activeSection === id;
-          return (
-            <a
-              className={visitedSections.has(id) ? 'is-visited' : undefined}
-              href={`#${id}`}
-              key={id}
-              aria-current={current ? 'step' : undefined}
-            >
-              <b>{index + 1}</b>
-              <AppIcon icon={Icon} size="small" />
-              {label}
-            </a>
-          );
-        })}
-      </nav>
-      <main id="conteudo" className="main-content">
-        <Journey onNavigate={navigate} />
-        <RightsSection />
-        <HistorySection />
-        <ChallengeSection />
-        <ProposalsSection onNavigate={navigate} />
-        <SupportSection />
-        <ParticipationSection />
-        <SourcesSection />
-      </main>
-      <Footer />
-    </div>
+    <>
+      <RightsSection />
+      <HistorySection />
+      <ChallengeSection />
+      <ProposalsSection onNavigate={onNavigate} />
+      <SupportSection />
+      <ParticipationSection />
+      <SourcesSection />
+    </>
   );
 }
