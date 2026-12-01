@@ -250,7 +250,7 @@ function ProposalsSection({ onNavigate }) {
     <section className="section-card stage-section" id="propor" aria-labelledby="proposal-heading">
       <SectionHeading
         label="Etapa 4 · Propor"
-        title="Propostas de lei da juventude"
+        title="Duas propostas estudantis"
         id="proposal-heading"
         description="Maria, Millena e Geovana elaboraram duas propostas estudantis ligadas à saúde mental e ao meio ambiente."
       />
